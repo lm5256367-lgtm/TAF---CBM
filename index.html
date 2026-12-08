@@ -1,0 +1,3012 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>TAF CBMRR — EAF Feminino 2026</title>
+    <meta
+      name="description"
+      content="Acompanhamento de treinos, pontuação oficial e evolução para o Exame de Avaliação Física feminino do Corpo de Bombeiros Militar de Roraima (Edital nº 01/2026)."
+    />
+    <meta property="og:title" content="TAF CBMRR — EAF Feminino 2026" />
+    <meta
+      property="og:description"
+      content="Acompanhamento de treinos, pontuação oficial e evolução para o Exame de Avaliação Física feminino do Corpo de Bombeiros Militar de Roraima (Edital nº 01/2026)."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#B71C1C" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="TAF CBMRR" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='none'%3E%3Crect width='512' height='512' rx='112' fill='%23B71C1C'/%3E%3Cpath d='M256 76L396 132V244C396 336 336 408 256 440C176 408 116 336 116 244V132L256 76Z' fill='%231A1A1A' stroke='%23FBC02D' stroke-width='18' stroke-linejoin='round'/%3E%3Cpath d='M256 144C284 184 316 214 316 262C316 296 289 324 256 324C223 324 196 296 196 262C196 238 208 214 224 196C224 214 234 226 244 232C242 204 246 172 256 144Z' fill='%23FBC02D'/%3E%3Cpath d='M256 218C272 238 282 254 282 272C282 287 270 300 256 300C242 300 230 287 230 272C230 256 240 238 256 218Z' fill='%23D32F2F'/%3E%3Crect x='184' y='348' width='144' height='14' rx='7' fill='%23FBC02D'/%3E%3C/svg%3E"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Barlow Condensed"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            colors: {
+              cbm: {
+                red: '#D32F2F',
+                redDark: '#B71C1C',
+                gold: '#FBC02D',
+                goldDark: '#F57F17',
+                charcoal: '#1A1A1A',
+                surface: '#F8F9FA',
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <style>
+      html {
+        font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+      h1,
+      h2,
+      .font-display {
+        font-family: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
+      }
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen flex flex-col bg-[#F4F5F7] text-[#1A1A1A] dark:bg-[#121316] dark:text-[#F5F6F8] antialiased selection:bg-[#D32F2F]/20 selection:text-[#B71C1C] dark:selection:text-[#FBC02D]"
+  >
+    <!-- Fixed Compact Tactical Top Header -->
+    <header
+      class="sticky top-0 z-30 h-14 bg-[#B71C1C] dark:bg-[#181A1F] text-white border-b border-[#991515] dark:border-[#2C3038] shadow-sm"
+    >
+      <div
+        class="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4 md:gap-8"
+      >
+        <!-- Brand Wordmark -->
+        <button
+          id="brand-home-btn"
+          type="button"
+          class="flex items-center gap-2 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FBC02D] rounded-lg"
+        >
+          <span
+            class="w-8 h-8 rounded-lg bg-[#1A1A1A] border border-[#FBC02D]/80 flex items-center justify-center shrink-0"
+          >
+            <svg class="w-4 h-4 text-[#FBC02D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </span>
+          <span class="font-display text-xl font-bold tracking-wide text-white leading-none">
+            TAF CBMRR
+          </span>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav
+          id="desktop-nav"
+          aria-label="Navegação principal"
+          class="hidden md:flex items-center gap-6 text-sm font-medium"
+        ></nav>
+
+        <!-- Countdown + Theme + Settings -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div
+            id="header-countdown-desktop"
+            class="hidden sm:flex items-center gap-1.5 pr-1 font-mono tabular-nums text-xs font-bold text-[#FBC02D] whitespace-nowrap"
+          ></div>
+          <div
+            id="header-countdown-mobile"
+            class="flex sm:hidden items-center pr-1 font-mono tabular-nums text-xs font-bold text-[#FBC02D] whitespace-nowrap"
+          ></div>
+
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            aria-label="Alternar tema claro e escuro"
+            title="Alternar tema"
+            class="min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center text-white/90 hover:text-white hover:bg-white/10 transition-colors"
+          ></button>
+
+          <button
+            id="open-settings-btn"
+            type="button"
+            aria-label="Abrir configurações e backup"
+            title="Configurações e Backup"
+            class="min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center text-white/90 hover:text-white hover:bg-white/10 transition-colors"
+          >
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Workspace -->
+    <main
+      id="main-content"
+      class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-24 md:pb-12"
+    ></main>
+
+    <!-- Mobile Fixed Bottom Navigation Bar -->
+    <nav
+      id="mobile-nav"
+      aria-label="Navegação inferior"
+      class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#181A1F]/95 backdrop-blur-md border-t border-[#E2E5E9] dark:border-[#2C3038] pb-safe"
+    ></nav>
+
+    <!-- Settings & Backup Modal -->
+    <div
+      id="settings-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Configurações e Backup do TAF CBMRR"
+      class="hidden fixed inset-0 z-50 items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm sm:p-4"
+    ></div>
+
+    <!-- Offline Indicator -->
+    <div
+      id="offline-banner"
+      role="status"
+      class="hidden fixed bottom-20 md:bottom-5 left-4 z-50 items-center gap-2 rounded-xl bg-[#1A1A1A] text-[#FBC02D] border border-[#FBC02D]/40 px-3.5 py-2 text-xs font-semibold shadow-lg"
+    >
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="1" y1="1" x2="23" y2="23" />
+        <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55" />
+        <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39" />
+        <path d="M10.71 5.05A16 16 0 0 1 22.58 9" />
+        <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88" />
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+        <line x1="12" y1="20" x2="12.01" y2="20" />
+      </svg>
+      <span>Modo offline ativo — seus treinos continuam sendo salvos localmente.</span>
+    </div>
+
+    <script>
+      (() => {
+        'use strict';
+
+        // =========================================================================
+        // 1. CONSTANTES & TABELAS OFICIAIS CBMRR (EDITAL Nº 01/2026 - FEMININO)
+        // =========================================================================
+        const STORAGE_KEY = 'taf_cbmrr_eaf_feminino_v1';
+        const DEFAULT_TARGET_DATE = '2027-01-30';
+        const APPROVAL_MIN_POINTS = 18;
+        const MAX_TOTAL_POINTS = 30;
+
+        const EXERCISES = [
+          {
+            id: 'barraFixa',
+            name: 'Barra Fixa (Pronação)',
+            shortName: 'Barra Fixa',
+            examDay: 1,
+            unit: 'repetições',
+            unitShort: 'reps',
+            placeholder: 'Ex: 3',
+            decimals: 0,
+            lowerIsBetter: false,
+            minCutoffValue: 1,
+            idealGoalValue: 3,
+            minCutoffLabel: 'Corte (1 pt): 1 rep',
+            idealGoalLabel: 'Meta (3 pts): 3 reps',
+            executionSummary:
+              'Pegada em pronação (palmas para frente), braços estendidos na partida e queixo ultrapassando a linha superior da barra a cada repetição completa.',
+            bands: [
+              { points: 0, label: '0 reps', eliminatory: true },
+              { points: 1, label: '1 rep' },
+              { points: 2, label: '2 reps' },
+              { points: 3, label: '3 reps' },
+              { points: 4, label: '4 reps' },
+              { points: 5, label: '≥ 5 reps' },
+            ],
+          },
+          {
+            id: 'saltoHorizontal',
+            name: 'Salto Horizontal',
+            shortName: 'Salto',
+            examDay: 1,
+            unit: 'metros',
+            unitShort: 'm',
+            placeholder: 'Ex: 1,68',
+            decimals: 2,
+            lowerIsBetter: false,
+            minCutoffValue: 1.45,
+            idealGoalValue: 1.65,
+            minCutoffLabel: 'Corte (1 pt): 1,45m',
+            idealGoalLabel: 'Meta (3 pts): 1,65m',
+            executionSummary:
+              'Salto parado partindo atrás da linha de medição com impulsão simultânea de ambos os pés; medição feita na marca mais próxima deixada no solo.',
+            bands: [
+              { points: 0, label: '≤ 1,44m', eliminatory: true },
+              { points: 1, label: '1,45m a 1,54m' },
+              { points: 2, label: '1,55m a 1,64m' },
+              { points: 3, label: '1,65m a 1,74m' },
+              { points: 4, label: '1,75m a 1,84m' },
+              { points: 5, label: '≥ 1,85m' },
+            ],
+          },
+          {
+            id: 'corrida12Min',
+            name: 'Corrida de 12 Minutos',
+            shortName: 'Corrida 12m',
+            examDay: 1,
+            unit: 'metros',
+            unitShort: 'm',
+            placeholder: 'Ex: 2250',
+            decimals: 0,
+            lowerIsBetter: false,
+            minCutoffValue: 2000,
+            idealGoalValue: 2200,
+            minCutoffLabel: 'Corte (1 pt): 2000m',
+            idealGoalLabel: 'Meta (3 pts): 2200m',
+            executionSummary:
+              'Percorrer a maior distância possível em 12 minutos contínuos em pista demarcada; mantenha ritmo regular para sustentar a pontuação alvo.',
+            bands: [
+              { points: 0, label: '≤ 1999m', eliminatory: true },
+              { points: 1, label: '2000m a 2099m' },
+              { points: 2, label: '2100m a 2199m' },
+              { points: 3, label: '2200m a 2299m' },
+              { points: 4, label: '2300m a 2399m' },
+              { points: 5, label: '≥ 2400m' },
+            ],
+          },
+          {
+            id: 'flexaoBracos',
+            name: 'Flexão de Braços no Solo',
+            shortName: 'Flexão',
+            examDay: 2,
+            unit: 'repetições',
+            unitShort: 'reps',
+            placeholder: 'Ex: 18',
+            decimals: 0,
+            lowerIsBetter: false,
+            minCutoffValue: 13,
+            idealGoalValue: 17,
+            minCutoffLabel: 'Corte (1 pt): 13 reps',
+            idealGoalLabel: 'Meta (3 pts): 17 reps',
+            executionSummary:
+              'Execução contínua mantendo alinhamento do tronco e amplitude completa de flexão e extensão dos cotovelos conforme padrão do edital.',
+            bands: [
+              { points: 0, label: '≤ 12 reps', eliminatory: true },
+              { points: 1, label: '13 a 14 reps' },
+              { points: 2, label: '15 a 16 reps' },
+              { points: 3, label: '17 a 18 reps' },
+              { points: 4, label: '19 a 20 reps' },
+              { points: 5, label: '≥ 21 reps' },
+            ],
+          },
+          {
+            id: 'abdominalSupra',
+            name: 'Abdominal Supra (1 min)',
+            shortName: 'Abdominal',
+            examDay: 2,
+            unit: 'repetições',
+            unitShort: 'reps',
+            placeholder: 'Ex: 36',
+            decimals: 0,
+            lowerIsBetter: false,
+            minCutoffValue: 26,
+            idealGoalValue: 35,
+            minCutoffLabel: 'Corte (1 pt): 26 reps',
+            idealGoalLabel: 'Meta (3 pts): 35 reps',
+            executionSummary:
+              'Decúbito dorsal, joelhos flexionados e braços cruzados sobre o tórax; executar o maior número de repetições válidas no tempo limite de 1 minuto.',
+            bands: [
+              { points: 0, label: '≤ 25 reps', eliminatory: true },
+              { points: 1, label: '26 a 30 reps' },
+              { points: 2, label: '31 a 34 reps' },
+              { points: 3, label: '35 a 39 reps' },
+              { points: 4, label: '40 a 43 reps' },
+              { points: 5, label: '≥ 44 reps' },
+            ],
+          },
+          {
+            id: 'natacao50m',
+            name: 'Natação 50m (Tempo)',
+            shortName: 'Natação 50m',
+            examDay: 2,
+            unit: 'segundos',
+            unitShort: 's',
+            placeholder: 'Ex: 46,50',
+            decimals: 2,
+            lowerIsBetter: true,
+            minCutoffValue: 54.99,
+            idealGoalValue: 46.99,
+            minCutoffLabel: 'Corte (1 pt): ≤ 54,99s',
+            idealGoalLabel: 'Meta (3 pts): ≤ 46,99s',
+            executionSummary:
+              'Nado estilo livre em piscina sem tocar o fundo ou apoiar-se nas bordas/raias; quanto menor o tempo em segundos, maior a nota obtida.',
+            bands: [
+              { points: 0, label: '≥ 55,00s', eliminatory: true },
+              { points: 1, label: '50,00s a 54,99s' },
+              { points: 2, label: '47,00s a 49,99s' },
+              { points: 3, label: '44,00s a 46,99s' },
+              { points: 4, label: '40,00s a 43,99s' },
+              { points: 5, label: '≤ 39,99s' },
+            ],
+          },
+        ];
+
+        const EXERCISE_MAP = Object.fromEntries(EXERCISES.map((e) => [e.id, e]));
+
+        const MOTIVATIONAL_QUOTES = [
+          'A farda do CBMRR não se conquista na sorte: se constrói repetição por repetição, todos os dias.',
+          'Cada metro a mais na pista hoje é um passo mais perto da sua aprovação no dia 30 de janeiro.',
+          'Disciplina é fazer o treino previsto mesmo quando o corpo pede descanso. O TAF premia constância.',
+          'Na barra fixa, a força vem do braço, mas a última repetição vem da sua determinação.',
+          'Você não treina para passar raspando — treina para chegar no EAF com margem de sobra e confiança.',
+          'O cansaço de hoje dura uma hora; o orgulho de vestir a farda vermelha dura a vida inteira.',
+          'Segundos cortados na piscina e metros ganhos na corrida são o resultado silencioso de quem não desiste.',
+          'Vidas alheias e riquezas salvar começa vencendo a si mesma em cada sessão de treino.',
+          'Não negocie com a preguiça. Registre sua marca, corrija o ponto fraco e evolua um nível por vez.',
+          'Constância vence intensidade isolada: um dia de treino bem feito vale mais que mil planos perfeitos.',
+          'Onde outros veem nota de corte, a futura bombeira militar enxerga apenas o primeiro degrau.',
+          'Seu corpo suporta muito mais do que a mente imagina. Respire fundo, mantenha a técnica e complete a série.',
+          'Cada treino registrado é prova concreta de que você está mais forte do que ontem.',
+          'Foco no edital, respeito ao processo e sangue frio na execução. A vaga é sua.',
+        ];
+
+        const NAV_TABS = [
+          { id: 'treino', label: 'Treino Diário', mobileLabel: 'Treino' },
+          { id: 'graficos', label: 'Gráficos', mobileLabel: 'Gráficos' },
+          { id: 'relatorio', label: 'Relatório Semanal', mobileLabel: 'Relatório' },
+          { id: 'edital', label: 'Regras do Edital', mobileLabel: 'Edital' },
+        ];
+
+        const TIMER_MODES = {
+          corrida: {
+            label: 'Corrida 12 min',
+            shortLabel: 'Corrida 12m',
+            durationMs: 12 * 60 * 1000,
+            subtitle: 'Regressivo oficial de 12 minutos',
+          },
+          abdominal: {
+            label: 'Abdominal 1 min',
+            shortLabel: 'Abdominal 1m',
+            durationMs: 60 * 1000,
+            subtitle: 'Regressivo oficial de 60 segundos',
+          },
+          natacao: {
+            label: 'Natação 50m',
+            shortLabel: 'Natação 50m',
+            durationMs: 0,
+            subtitle: 'Cronômetro progressivo (precisão 0,01s)',
+          },
+        };
+
+        // =========================================================================
+        // 2. UTILITÁRIOS DE DATA (LOCAL / PT-BR)
+        // =========================================================================
+        const WEEKDAYS_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+        const MONTHS_SHORT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+        const MONTHS_LONG = [
+          'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+          'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
+        ];
+
+        function getTodayISO() {
+          const now = new Date();
+          return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        }
+
+        function parseLocalDate(iso) {
+          const [y, m, d] = iso.split('-').map(Number);
+          return new Date(y, (m || 1) - 1, d || 1, 12, 0, 0, 0);
+        }
+
+        function toISO(date) {
+          return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+        }
+
+        function addDaysISO(iso, days) {
+          const dt = parseLocalDate(iso);
+          dt.setDate(dt.getDate() + days);
+          return toISO(dt);
+        }
+
+        function diffDaysISO(fromISO, toDateISO) {
+          return Math.round((parseLocalDate(toDateISO).getTime() - parseLocalDate(fromISO).getTime()) / 86400000);
+        }
+
+        function isValidISO(value) {
+          if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+          const [y, m, d] = value.split('-').map(Number);
+          const dt = new Date(y, m - 1, d);
+          return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+        }
+
+        function formatShortDateBR(iso) {
+          const dt = parseLocalDate(iso);
+          return `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`;
+        }
+
+        function formatFullDateBR(iso) {
+          const dt = parseLocalDate(iso);
+          return `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}/${dt.getFullYear()}`;
+        }
+
+        function formatVerboseDateBR(iso) {
+          const dt = parseLocalDate(iso);
+          return `${WEEKDAYS_SHORT[dt.getDay()]}, ${dt.getDate()} de ${MONTHS_LONG[dt.getMonth()]} de ${dt.getFullYear()}`;
+        }
+
+        function formatDayChipDate(iso) {
+          const dt = parseLocalDate(iso);
+          return {
+            weekday: WEEKDAYS_SHORT[dt.getDay()],
+            dayMonth: `${String(dt.getDate()).padStart(2, '0')} ${MONTHS_SHORT[dt.getMonth()]}`,
+          };
+        }
+
+        function getDayOfYear(iso) {
+          const dt = parseLocalDate(iso);
+          const start = new Date(dt.getFullYear(), 0, 0, 12, 0, 0);
+          return Math.floor((dt.getTime() - start.getTime()) / 86400000);
+        }
+
+        function escapeHTML(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        // =========================================================================
+        // 3. MOTOR OFICIAL DE PONTUAÇÃO, COMPARAÇÃO, RADAR E RELATÓRIO SEMANAL
+        // =========================================================================
+        function calculateExercisePoints(exerciseId, rawValue) {
+          if (!Number.isFinite(rawValue) || rawValue < 0) return 0;
+          switch (exerciseId) {
+            case 'barraFixa': {
+              const r = Math.floor(rawValue);
+              if (r >= 5) return 5;
+              if (r === 4) return 4;
+              if (r === 3) return 3;
+              if (r === 2) return 2;
+              if (r === 1) return 1;
+              return 0;
+            }
+            case 'saltoHorizontal': {
+              const cm = Math.round(rawValue * 100);
+              if (cm >= 185) return 5;
+              if (cm >= 175) return 4;
+              if (cm >= 165) return 3;
+              if (cm >= 155) return 2;
+              if (cm >= 145) return 1;
+              return 0;
+            }
+            case 'corrida12Min': {
+              const m = Math.floor(rawValue);
+              if (m >= 2400) return 5;
+              if (m >= 2300) return 4;
+              if (m >= 2200) return 3;
+              if (m >= 2100) return 2;
+              if (m >= 2000) return 1;
+              return 0;
+            }
+            case 'flexaoBracos': {
+              const r = Math.floor(rawValue);
+              if (r >= 21) return 5;
+              if (r >= 19) return 4;
+              if (r >= 17) return 3;
+              if (r >= 15) return 2;
+              if (r >= 13) return 1;
+              return 0;
+            }
+            case 'abdominalSupra': {
+              const r = Math.floor(rawValue);
+              if (r >= 44) return 5;
+              if (r >= 40) return 4;
+              if (r >= 35) return 3;
+              if (r >= 31) return 2;
+              if (r >= 26) return 1;
+              return 0;
+            }
+            case 'natacao50m': {
+              const cs = Math.round(rawValue * 100);
+              if (cs <= 0) return 0;
+              if (cs <= 3999) return 5;
+              if (cs <= 4399) return 4;
+              if (cs <= 4699) return 3;
+              if (cs <= 4999) return 2;
+              if (cs <= 5499) return 1;
+              return 0;
+            }
+            default:
+              return 0;
+          }
+        }
+
+        function formatExerciseValue(exerciseId, value) {
+          const def = EXERCISE_MAP[exerciseId];
+          if (def.decimals === 0) {
+            const rounded = Math.round(value);
+            if (exerciseId === 'corrida12Min') return `${rounded}m`;
+            return `${rounded} ${rounded === 1 ? 'rep' : 'reps'}`;
+          }
+          return `${value.toFixed(def.decimals).replace('.', ',')}${def.unitShort}`;
+        }
+
+        function formatPointsBR(points) {
+          return `${points.toFixed(2).replace('.', ',')} pts`;
+        }
+
+        function getNextLevelHint(exerciseId, rawValue) {
+          const pts = calculateExercisePoints(exerciseId, rawValue);
+          if (pts >= 5) return 'Nota máxima (5,00 pts) atingida';
+          const nextPts = pts + 1;
+          const ptWord = nextPts === 1 ? 'pt' : 'pts';
+          switch (exerciseId) {
+            case 'barraFixa': {
+              const diff = [1, 2, 3, 4, 5][pts] - Math.floor(rawValue);
+              return `Falta${diff > 1 ? 'm' : ''} ${diff} ${diff === 1 ? 'rep' : 'reps'} para ${nextPts} ${ptWord}`;
+            }
+            case 'saltoHorizontal': {
+              const diffCm = Math.max(1, [145, 155, 165, 175, 185][pts] - Math.round(rawValue * 100));
+              return `Faltam ${(diffCm / 100).toFixed(2).replace('.', ',')}m para ${nextPts} ${ptWord}`;
+            }
+            case 'corrida12Min': {
+              const diffM = Math.max(1, [2000, 2100, 2200, 2300, 2400][pts] - Math.floor(rawValue));
+              return `Faltam ${diffM}m para ${nextPts} ${ptWord}`;
+            }
+            case 'flexaoBracos': {
+              const diff = Math.max(1, [13, 15, 17, 19, 21][pts] - Math.floor(rawValue));
+              return `Falta${diff > 1 ? 'm' : ''} ${diff} ${diff === 1 ? 'rep' : 'reps'} para ${nextPts} ${ptWord}`;
+            }
+            case 'abdominalSupra': {
+              const diff = Math.max(1, [26, 31, 35, 40, 44][pts] - Math.floor(rawValue));
+              return `Falta${diff > 1 ? 'm' : ''} ${diff} ${diff === 1 ? 'rep' : 'reps'} para ${nextPts} ${ptWord}`;
+            }
+            case 'natacao50m': {
+              const diffCs = Math.max(1, Math.round(rawValue * 100) - [5499, 4999, 4699, 4399, 3999][pts]);
+              return `Baixe ${(diffCs / 100).toFixed(2).replace('.', ',')}s para ${nextPts} ${ptWord}`;
+            }
+            default:
+              return '';
+          }
+        }
+
+        function compareExerciseValues(exerciseId, currentValue, previousValue, previousDate) {
+          const def = EXERCISE_MAP[exerciseId];
+          const scale = def.decimals === 2 ? 100 : 1;
+          const diffScaled = Math.round(currentValue * scale) - Math.round(previousValue * scale);
+          const diff = diffScaled / scale;
+
+          let status = 'manteve';
+          if (diffScaled !== 0) {
+            status = def.lowerIsBetter
+              ? diffScaled < 0 ? 'melhorou' : 'piorou'
+              : diffScaled > 0 ? 'melhorou' : 'piorou';
+          }
+
+          let deltaFormatted = 'Manteve';
+          if (diffScaled !== 0) {
+            const sign = diff > 0 ? '+' : '-';
+            const absVal = Math.abs(diff);
+            if (def.decimals === 0) {
+              deltaFormatted =
+                exerciseId === 'corrida12Min'
+                  ? `${sign}${Math.round(absVal)}m`
+                  : `${sign}${Math.round(absVal)} ${Math.round(absVal) === 1 ? 'rep' : 'reps'}`;
+            } else {
+              deltaFormatted = `${sign}${absVal.toFixed(2).replace('.', ',')}${def.unitShort}`;
+            }
+          }
+
+          return { status, deltaValue: diff, deltaFormatted, previousDate, previousValue };
+        }
+
+        function getSortedDatesWithExercise(logs, exerciseId, upToDate) {
+          return Object.entries(logs)
+            .filter(([date, rec]) => {
+              if (upToDate && date > upToDate) return false;
+              const val = rec && rec[exerciseId];
+              return typeof val === 'number' && Number.isFinite(val);
+            })
+            .map(([date, rec]) => ({ date, value: rec[exerciseId] }))
+            .sort((a, b) => a.date.localeCompare(b.date));
+        }
+
+        function getComparisonForDate(logs, dateISO, exerciseId) {
+          const currentVal = logs[dateISO] && logs[dateISO][exerciseId];
+          if (typeof currentVal !== 'number' || !Number.isFinite(currentVal)) return null;
+          const prior = getSortedDatesWithExercise(logs, exerciseId).filter((e) => e.date < dateISO);
+          if (prior.length === 0) return null;
+          const lastPrior = prior[prior.length - 1];
+          return compareExerciseValues(exerciseId, currentVal, lastPrior.value, lastPrior.date);
+        }
+
+        function computeOverallSimulation(logs, upToDate) {
+          const latestByExercise = {};
+          let totalPoints = 0;
+          let recordedCount = 0;
+          const zeroPointExercises = [];
+          const missingExercises = [];
+
+          for (const ex of EXERCISES) {
+            const history = getSortedDatesWithExercise(logs, ex.id, upToDate);
+            if (history.length === 0) {
+              missingExercises.push(ex.id);
+              latestByExercise[ex.id] = {
+                exerciseId: ex.id,
+                value: null,
+                date: null,
+                points: 0,
+                comparison: null,
+                consecutiveImprovements: 0,
+              };
+              continue;
+            }
+            recordedCount += 1;
+            const latest = history[history.length - 1];
+            const pts = calculateExercisePoints(ex.id, latest.value);
+            totalPoints += pts;
+            if (pts === 0) zeroPointExercises.push(ex.id);
+
+            let comparison = null;
+            if (history.length >= 2) {
+              const prev = history[history.length - 2];
+              comparison = compareExerciseValues(ex.id, latest.value, prev.value, prev.date);
+            }
+
+            let consecutiveImprovements = 0;
+            for (let i = history.length - 1; i >= 1; i--) {
+              const cmp = compareExerciseValues(ex.id, history[i].value, history[i - 1].value, history[i - 1].date);
+              if (cmp.status === 'melhorou') consecutiveImprovements += 1;
+              else break;
+            }
+
+            latestByExercise[ex.id] = {
+              exerciseId: ex.id,
+              value: latest.value,
+              date: latest.date,
+              points: pts,
+              comparison,
+              consecutiveImprovements,
+            };
+          }
+
+          const pointsNeeded = Math.max(0, APPROVAL_MIN_POINTS - totalPoints);
+          const approved = missingExercises.length === 0 && zeroPointExercises.length === 0 && totalPoints >= APPROVAL_MIN_POINTS;
+
+          let statusLabel = 'Registre seu 1º treino';
+          let statusSublabel = 'Lance suas marcas para calcular sua nota simulada no edital.';
+
+          if (recordedCount > 0) {
+            if (approved) {
+              statusLabel = 'APROVADA NA SIMULAÇÃO';
+              statusSublabel = `Critério oficial cumprido: todas as provas acima de zero e ${totalPoints}/${MAX_TOTAL_POINTS} pts.`;
+            } else if (zeroPointExercises.length > 0) {
+              const names = zeroPointExercises.map((id) => EXERCISE_MAP[id].shortName).join(', ');
+              statusLabel = 'ELIMINATÓRIA (NOTA ZERO)';
+              statusSublabel = `Nota 0 em: ${names}. O edital exige pontuação maior que zero nos 6 exercícios.`;
+            } else if (missingExercises.length > 0) {
+              statusLabel =
+                pointsNeeded > 0
+                  ? `Faltam ${pointsNeeded} ${pointsNeeded === 1 ? 'pt' : 'pts'} para o mínimo`
+                  : `Faltam ${missingExercises.length} ${missingExercises.length === 1 ? 'prova' : 'provas'} para fechar`;
+              statusSublabel = `${recordedCount}/6 exercícios avaliados · Mínimo oficial: ${APPROVAL_MIN_POINTS} pts sem zerar nenhuma prova.`;
+            } else {
+              statusLabel = `Faltam ${pointsNeeded} ${pointsNeeded === 1 ? 'pt' : 'pts'} para o mínimo`;
+              statusSublabel = `Todas as 6 provas acima de zero, mas é necessário alcançar pelo menos ${APPROVAL_MIN_POINTS} pts.`;
+            }
+          }
+
+          return {
+            totalPoints,
+            recordedCount,
+            zeroPointExercises,
+            missingExercises,
+            approved,
+            pointsNeeded,
+            statusLabel,
+            statusSublabel,
+            latestByExercise,
+          };
+        }
+
+        function computePriorityRadar(simulation) {
+          const needsAttention = [];
+          const doingWell = [];
+
+          for (const ex of EXERCISES) {
+            const st = simulation.latestByExercise[ex.id];
+            if (st.value === null) continue;
+
+            if (st.points === 0) {
+              needsAttention.push({
+                exerciseId: ex.id,
+                reason: 'Nota de corte eliminatória (0 pts) — prioridade máxima',
+                points: 0,
+                value: st.value,
+                severity: 'critical',
+              });
+            } else if (st.comparison && st.comparison.status === 'piorou') {
+              needsAttention.push({
+                exerciseId: ex.id,
+                reason: `Queda recente (${st.comparison.deltaFormatted}) · ${st.points} ${st.points === 1 ? 'pt' : 'pts'}`,
+                points: st.points,
+                value: st.value,
+                severity: st.points <= 2 ? 'critical' : 'warning',
+              });
+            } else if (st.points <= 2) {
+              needsAttention.push({
+                exerciseId: ex.id,
+                reason: `${st.points} ${st.points === 1 ? 'pt' : 'pts'} — precisa evoluir para garantir os 18 pts`,
+                points: st.points,
+                value: st.value,
+                severity: 'warning',
+              });
+            } else if (st.points >= 3 || st.consecutiveImprovements >= 2) {
+              const reason =
+                st.consecutiveImprovements >= 2
+                  ? `Sequência de ${st.consecutiveImprovements} melhoras seguidas`
+                  : st.points === 5
+                    ? 'Pontuação máxima atingida (5 pts)'
+                    : `Zona forte de pontuação (${st.points} pts)`;
+              doingWell.push({ exerciseId: ex.id, reason, points: st.points, value: st.value });
+            }
+          }
+
+          needsAttention.sort((a, b) =>
+            a.severity !== b.severity ? (a.severity === 'critical' ? -1 : 1) : a.points - b.points
+          );
+          doingWell.sort((a, b) => b.points - a.points);
+          return { needsAttention, doingWell };
+        }
+
+        function buildTotalScoreTimeline(logs, startDateISO) {
+          const activeDates = Object.keys(logs)
+            .filter((d) => logs[d] && Object.values(logs[d]).some((v) => typeof v === 'number' && Number.isFinite(v)))
+            .sort();
+          return activeDates.map((date) => ({
+            date,
+            dayNumber: diffDaysISO(startDateISO, date) + 1,
+            label: formatShortDateBR(date),
+            value: computeOverallSimulation(logs, date).totalPoints,
+          }));
+        }
+
+        function buildWeeklyReports(logs, startDateISO, targetDateISO, todayISO) {
+          const recordedDates = Object.keys(logs)
+            .filter((d) => logs[d] && Object.values(logs[d]).some((v) => typeof v === 'number' && Number.isFinite(v)))
+            .sort();
+
+          const totalPlanDays = Math.max(1, diffDaysISO(startDateISO, targetDateISO) + 1);
+          const daysToToday = Math.max(0, diffDaysISO(startDateISO, todayISO));
+          const lastLogOffset =
+            recordedDates.length > 0
+              ? Math.max(0, diffDaysISO(startDateISO, recordedDates[recordedDates.length - 1]))
+              : 0;
+          const maxOffset = Math.max(daysToToday, lastLogOffset);
+          const weekCount = Math.max(1, Math.floor(maxOffset / 7) + 1);
+
+          const blocks = [];
+          const prevWeekBestByExercise = {};
+          let prevWeekTotal = null;
+
+          for (let w = 0; w < weekCount; w++) {
+            const offsetStart = w * 7;
+            const offsetEnd = Math.max(offsetStart, Math.min(Math.max(totalPlanDays - 1, maxOffset), offsetStart + 6));
+            const weekStartISO = addDaysISO(startDateISO, offsetStart);
+            const weekEndISO = addDaysISO(startDateISO, offsetEnd);
+
+            const weekDates = recordedDates.filter((d) => d >= weekStartISO && d <= weekEndISO);
+            const simEnd = computeOverallSimulation(logs, weekEndISO);
+            const totalPointsDelta = prevWeekTotal !== null ? simEnd.totalPoints - prevWeekTotal : null;
+
+            const exercisesSummary = [];
+            const currentWeekBestMap = {};
+            let bestHighlight = null;
+            let bestHighlightScore = -Infinity;
+
+            for (const ex of EXERCISES) {
+              const vals = weekDates
+                .map((d) => logs[d][ex.id])
+                .filter((v) => typeof v === 'number' && Number.isFinite(v));
+
+              let bestValue = null;
+              let bestPoints = null;
+              if (vals.length > 0) {
+                bestValue = ex.lowerIsBetter ? Math.min(...vals) : Math.max(...vals);
+                bestPoints = calculateExercisePoints(ex.id, bestValue);
+                currentWeekBestMap[ex.id] = bestValue;
+              }
+
+              const prevBest = prevWeekBestByExercise[ex.id] ?? null;
+              let deltaStatus = null;
+              let deltaFormatted = null;
+              let pointsDelta = null;
+
+              if (bestValue !== null && prevBest !== null) {
+                const cmp = compareExerciseValues(ex.id, bestValue, prevBest, weekStartISO);
+                deltaStatus = cmp.status;
+                deltaFormatted = cmp.deltaFormatted;
+                pointsDelta = bestPoints - calculateExercisePoints(ex.id, prevBest);
+              }
+
+              exercisesSummary.push({
+                exerciseId: ex.id,
+                bestValue,
+                bestPoints,
+                sessionsCount: vals.length,
+                deltaStatus,
+                deltaFormatted,
+                pointsDelta,
+              });
+
+              if (bestValue !== null && bestPoints !== null) {
+                const bonus = deltaStatus === 'melhorou' ? 10 + (pointsDelta > 0 ? pointsDelta * 4 : 0) : 0;
+                const score = bestPoints * 2 + bonus + vals.length * 0.25;
+                if (score > bestHighlightScore) {
+                  bestHighlightScore = score;
+                  bestHighlight = {
+                    exerciseId: ex.id,
+                    reason:
+                      deltaStatus === 'melhorou' && deltaFormatted
+                        ? `Evoluiu ${deltaFormatted} em relação à semana anterior`
+                        : bestPoints === 5
+                          ? 'Pontuação máxima atingida na semana'
+                          : `Melhor desempenho da semana (${bestPoints} ${bestPoints === 1 ? 'pt' : 'pts'})`,
+                    valueFormatted: formatExerciseValue(ex.id, bestValue),
+                    points: bestPoints,
+                  };
+                }
+              }
+            }
+
+            blocks.push({
+              weekNumber: w + 1,
+              startDate: weekStartISO,
+              endDate: weekEndISO,
+              dayStart: offsetStart + 1,
+              dayEnd: offsetEnd + 1,
+              trainedDays: weekDates.length,
+              simulatedTotalEndOfWeek: simEnd.totalPoints,
+              totalPointsDelta,
+              exercises: exercisesSummary,
+              highlightExercise: bestHighlight,
+            });
+
+            for (const ex of EXERCISES) {
+              if (currentWeekBestMap[ex.id] !== undefined) {
+                prevWeekBestByExercise[ex.id] = currentWeekBestMap[ex.id];
+              }
+            }
+            prevWeekTotal = simEnd.totalPoints;
+          }
+
+          return blocks;
+        }
+
+        // =========================================================================
+        // 4. ESTADO DA APLICAÇÃO & PERSISTÊNCIA (LOCALSTORAGE + BACKUP JSON)
+        // =========================================================================
+        function createInitialData() {
+          return {
+            version: 1,
+            settings: {
+              startDate: getTodayISO(),
+              targetDate: DEFAULT_TARGET_DATE,
+              theme: 'light',
+              addedDaysCount: 1,
+            },
+            logs: {},
+          };
+        }
+
+        function loadPersistedData() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return createInitialData();
+            const parsed = JSON.parse(raw);
+            const defaults = createInitialData();
+            const startDate = isValidISO(parsed?.settings?.startDate) ? parsed.settings.startDate : defaults.settings.startDate;
+            const targetDate = isValidISO(parsed?.settings?.targetDate) ? parsed.settings.targetDate : defaults.settings.targetDate;
+            const theme = parsed?.settings?.theme === 'dark' ? 'dark' : 'light';
+            const addedDaysCount =
+              typeof parsed?.settings?.addedDaysCount === 'number' && parsed.settings.addedDaysCount >= 1
+                ? Math.floor(parsed.settings.addedDaysCount)
+                : 1;
+
+            const logs = {};
+            if (parsed?.logs && typeof parsed.logs === 'object') {
+              for (const [dateKey, rec] of Object.entries(parsed.logs)) {
+                if (!isValidISO(dateKey) || !rec || typeof rec !== 'object') continue;
+                const clean = {};
+                for (const [k, v] of Object.entries(rec)) {
+                  if (EXERCISE_MAP[k] && typeof v === 'number' && Number.isFinite(v) && v >= 0) {
+                    clean[k] = v;
+                  }
+                }
+                if (Object.keys(clean).length > 0) logs[dateKey] = clean;
+              }
+            }
+            return { version: 1, settings: { startDate, targetDate, theme, addedDaysCount }, logs };
+          } catch {
+            return createInitialData();
+          }
+        }
+
+        const appState = {
+          data: loadPersistedData(),
+          activeTab: 'treino',
+          selectedDayNumber: 1,
+          quoteIndex: getDayOfYear(getTodayISO()) % MOTIVATIONAL_QUOTES.length,
+          selectedChartMetric: 'corrida12Min',
+          selectedWeekNumber: null,
+          settingsOpen: false,
+          settingsFeedback: null,
+          confirmReset: false,
+          addedToastDay: null,
+          addedToastTimer: null,
+          // Cronômetro
+          timer: {
+            mode: 'natacao',
+            isRunning: false,
+            elapsedMs: 0,
+            finished: false,
+            appliedToast: false,
+            startedAt: null,
+            accumulatedMs: 0,
+            rafId: null,
+          },
+          chartInstance: null,
+        };
+
+        function getDerivedDates() {
+          const todayISO = getTodayISO();
+          const { startDate, targetDate, addedDaysCount } = appState.data.settings;
+          const totalDays = Math.max(1, diffDaysISO(startDate, targetDate) + 1);
+          const daysRemaining = diffDaysISO(todayISO, targetDate);
+          const todayDayNumber = Math.max(1, Math.min(totalDays, diffDaysISO(startDate, todayISO) + 1));
+
+          let maxLoggedDay = 1;
+          for (const [dateKey, rec] of Object.entries(appState.data.logs)) {
+            if (rec && Object.values(rec).some((v) => typeof v === 'number' && Number.isFinite(v))) {
+              const d = diffDaysISO(startDate, dateKey) + 1;
+              if (d > maxLoggedDay) maxLoggedDay = d;
+            }
+          }
+
+          const visibleDaysCount = Math.max(addedDaysCount || 1, todayDayNumber, maxLoggedDay);
+          const maxNavigableDays = Math.max(totalDays, visibleDaysCount);
+          const safeSelectedDay = Math.max(1, Math.min(maxNavigableDays, appState.selectedDayNumber));
+          appState.selectedDayNumber = safeSelectedDay;
+
+          return {
+            todayISO,
+            totalDays,
+            daysRemaining,
+            todayDayNumber,
+            visibleDaysCount,
+            safeSelectedDay,
+            activeDateISO: addDaysISO(startDate, safeSelectedDay - 1),
+          };
+        }
+
+        // Inicializa no dia de hoje (Dia 1 na primeira abertura)
+        appState.selectedDayNumber = getDerivedDates().todayDayNumber;
+
+        function saveState() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.data));
+          } catch {
+            // Ignora erro de cota do localStorage
+          }
+        }
+
+        function applyTheme() {
+          const isDark = appState.data.settings.theme === 'dark';
+          document.documentElement.classList.toggle('dark', isDark);
+          const btn = document.getElementById('theme-toggle-btn');
+          if (btn) {
+            btn.setAttribute('aria-label', isDark ? 'Ativar modo claro' : 'Ativar modo escuro');
+            btn.setAttribute('title', isDark ? 'Modo claro' : 'Modo escuro');
+            btn.innerHTML = isDark
+              ? `<svg class="w-[18px] h-[18px] text-[#FBC02D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
+              : `<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+          }
+        }
+
+        // =========================================================================
+        // 5. CRONÔMETRO INTEGRADO (SEM DERIVA)
+        // =========================================================================
+        function playBeep(freq = 1040, durationMs = 420) {
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            const ctx = new Ctx();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.15, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durationMs / 1000);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + durationMs / 1000);
+          } catch {
+            // Ignora bloqueio de áudio
+          }
+        }
+
+        function formatTimerReadout(ms, showCentis) {
+          const safe = Math.max(0, ms);
+          const totalSec = Math.floor(safe / 1000);
+          const mm = String(Math.floor(totalSec / 60)).padStart(2, '0');
+          const ss = String(totalSec % 60).padStart(2, '0');
+          if (!showCentis) return `${mm}:${ss}`;
+          const cs = String(Math.floor((safe % 1000) / 10)).padStart(2, '0');
+          return `${mm}:${ss}.${cs}`;
+        }
+
+        function updateTimerDOM() {
+          const t = appState.timer;
+          const cfg = TIMER_MODES[t.mode];
+          const isCountdown = cfg.durationMs > 0;
+          const displayMs = isCountdown ? Math.max(0, cfg.durationMs - t.elapsedMs) : t.elapsedMs;
+          const swimSec = Number((t.elapsedMs / 1000).toFixed(2));
+          const progress = isCountdown
+            ? Math.min(100, (t.elapsedMs / cfg.durationMs) * 100)
+            : Math.min(100, (t.elapsedMs / 55000) * 100);
+
+          const readoutEl = document.getElementById('timer-readout');
+          const barEl = document.getElementById('timer-progress-bar');
+          const subEl = document.getElementById('timer-subreadout');
+          const applyBtn = document.getElementById('timer-apply-swim-btn');
+
+          if (readoutEl) {
+            readoutEl.textContent = formatTimerReadout(displayMs, t.mode === 'natacao');
+            readoutEl.className = `font-mono tabular-nums text-4xl sm:text-5xl font-bold tracking-tight ${
+              t.finished ? 'text-[#FBC02D]' : t.isRunning ? 'text-white' : 'text-[#E5E7EB]'
+            }`;
+          }
+
+          if (barEl) {
+            barEl.style.width = `${progress}%`;
+            barEl.className = `h-full transition-all duration-100 ${
+              t.mode === 'natacao'
+                ? swimSec >= 55
+                  ? 'bg-[#D32F2F]'
+                  : swimSec > 0 && swimSec <= 46.99
+                    ? 'bg-emerald-500'
+                    : 'bg-[#FBC02D]'
+                : t.finished
+                  ? 'bg-[#FBC02D]'
+                  : 'bg-[#D32F2F]'
+            }`;
+          }
+
+          if (subEl) {
+            if (t.finished) {
+              subEl.innerHTML = `<span class="text-[#FBC02D] font-semibold">Tempo encerrado! Registre sua marca.</span>`;
+            } else if (t.mode === 'natacao' && swimSec > 0) {
+              const pts = calculateExercisePoints('natacao50m', swimSec);
+              const color = pts === 0 ? 'text-[#EF5350]' : pts >= 3 ? 'text-emerald-400' : 'text-[#FBC02D]';
+              subEl.innerHTML = `<span class="text-white">${swimSec.toFixed(2).replace('.', ',')}s</span><span aria-hidden="true">·</span><span class="${color} font-semibold">${formatPointsBR(pts)}</span>`;
+            } else if (t.mode === 'natacao') {
+              subEl.innerHTML = `<span>Corte ≤ 54,99s · Meta 3 pts ≤ 46,99s</span>`;
+            } else if (t.mode === 'corrida') {
+              subEl.innerHTML = `<span>Mínimo 2000m (1 pt) · Meta 2200m (3 pts)</span>`;
+            } else {
+              subEl.innerHTML = `<span>Mínimo 26 reps (1 pt) · Meta 35 reps (3 pts)</span>`;
+            }
+          }
+
+          if (applyBtn) {
+            if (t.mode === 'natacao' && t.elapsedMs > 0) {
+              applyBtn.classList.remove('hidden');
+              applyBtn.classList.add('flex');
+              const labelSpan = applyBtn.querySelector('span');
+              if (labelSpan) {
+                labelSpan.textContent = t.appliedToast
+                  ? `Tempo lançado no Dia ${appState.selectedDayNumber}`
+                  : `Lançar ${swimSec.toFixed(2).replace('.', ',')}s na Natação (Dia ${appState.selectedDayNumber})`;
+              }
+            } else {
+              applyBtn.classList.add('hidden');
+              applyBtn.classList.remove('flex');
+            }
+          }
+        }
+
+        function timerTick() {
+          const t = appState.timer;
+          if (!t.isRunning || t.startedAt === null) return;
+          const cfg = TIMER_MODES[t.mode];
+          const nowElapsed = t.accumulatedMs + (performance.now() - t.startedAt);
+
+          if (cfg.durationMs > 0 && nowElapsed >= cfg.durationMs) {
+            t.accumulatedMs = cfg.durationMs;
+            t.elapsedMs = cfg.durationMs;
+            t.startedAt = null;
+            t.isRunning = false;
+            t.finished = true;
+            t.rafId = null;
+            playBeep();
+            renderStopwatchSection();
+            return;
+          }
+
+          t.elapsedMs = nowElapsed;
+          updateTimerDOM();
+          t.rafId = requestAnimationFrame(timerTick);
+        }
+
+        function stopTimerLoop() {
+          if (appState.timer.rafId !== null) {
+            cancelAnimationFrame(appState.timer.rafId);
+            appState.timer.rafId = null;
+          }
+        }
+
+        function switchTimerMode(nextMode) {
+          stopTimerLoop();
+          Object.assign(appState.timer, {
+            mode: nextMode,
+            isRunning: false,
+            elapsedMs: 0,
+            finished: false,
+            appliedToast: false,
+            startedAt: null,
+            accumulatedMs: 0,
+          });
+          renderStopwatchSection();
+        }
+
+        function toggleTimerStartPause() {
+          const t = appState.timer;
+          if (t.isRunning) {
+            if (t.startedAt !== null) {
+              t.accumulatedMs += performance.now() - t.startedAt;
+            }
+            t.startedAt = null;
+            t.isRunning = false;
+            stopTimerLoop();
+            renderStopwatchSection();
+          } else {
+            if (t.finished) {
+              t.accumulatedMs = 0;
+              t.elapsedMs = 0;
+              t.finished = false;
+            }
+            t.startedAt = performance.now();
+            t.isRunning = true;
+            renderStopwatchSection();
+            t.rafId = requestAnimationFrame(timerTick);
+          }
+        }
+
+        function resetTimer() {
+          stopTimerLoop();
+          Object.assign(appState.timer, {
+            isRunning: false,
+            elapsedMs: 0,
+            finished: false,
+            appliedToast: false,
+            startedAt: null,
+            accumulatedMs: 0,
+          });
+          renderStopwatchSection();
+        }
+
+        function applySwimTimeFromTimer() {
+          const t = appState.timer;
+          const swimSec = Number((t.elapsedMs / 1000).toFixed(2));
+          if (swimSec <= 0) return;
+          if (t.isRunning) toggleTimerStartPause();
+          const { activeDateISO } = getDerivedDates();
+          setExerciseValue(activeDateISO, 'natacao50m', swimSec);
+          const swimInput = document.getElementById('input-natacao50m');
+          if (swimInput) {
+            swimInput.value = swimSec.toFixed(2).replace('.', ',');
+          }
+          t.appliedToast = true;
+          updateTimerDOM();
+          setTimeout(() => {
+            appState.timer.appliedToast = false;
+            updateTimerDOM();
+          }, 2400);
+        }
+
+        // =========================================================================
+        // 6. MUTAÇÕES DE DADOS (TREINO, DIAS, BACKUP)
+        // =========================================================================
+        function setExerciseValue(dateISO, exerciseId, value) {
+          const logs = appState.data.logs;
+          const dayRec = { ...(logs[dateISO] || {}) };
+          if (value === null || !Number.isFinite(value) || value < 0) {
+            delete dayRec[exerciseId];
+          } else {
+            dayRec[exerciseId] = value;
+          }
+          if (Object.keys(dayRec).length === 0) {
+            delete logs[dateISO];
+          } else {
+            logs[dateISO] = dayRec;
+          }
+          saveState();
+          refreshDailyLivePanels(exerciseId);
+        }
+
+        function clearDayRecord(dateISO) {
+          if (!appState.data.logs[dateISO]) return;
+          delete appState.data.logs[dateISO];
+          saveState();
+          renderMain();
+        }
+
+        function selectDayNumber(dayNum) {
+          const clamped = Math.max(1, dayNum);
+          const { visibleDaysCount } = getDerivedDates();
+          if (clamped > visibleDaysCount) {
+            appState.data.settings.addedDaysCount = clamped;
+            saveState();
+          }
+          appState.selectedDayNumber = clamped;
+          renderMain();
+        }
+
+        function addNextTrainingDay() {
+          const { visibleDaysCount } = getDerivedDates();
+          const nextDay = visibleDaysCount + 1;
+          appState.data.settings.addedDaysCount = nextDay;
+          appState.selectedDayNumber = nextDay;
+          appState.addedToastDay = nextDay;
+          saveState();
+          if (appState.addedToastTimer) clearTimeout(appState.addedToastTimer);
+          appState.addedToastTimer = setTimeout(() => {
+            appState.addedToastDay = null;
+            const toastEl = document.getElementById('added-day-toast');
+            if (toastEl) toastEl.remove();
+          }, 2600);
+          renderMain();
+          requestAnimationFrame(() => {
+            const scroller = document.getElementById('day-scroller');
+            if (scroller) scroller.scrollTo({ left: scroller.scrollWidth, behavior: 'smooth' });
+          });
+        }
+
+        // =========================================================================
+        // 7. ÍCONES SVG LIMPOS
+        // =========================================================================
+        function tabIconSVG(tabId) {
+          switch (tabId) {
+            case 'treino':
+              return `<svg class="w-[21px] h-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>`;
+            case 'graficos':
+              return `<svg class="w-[21px] h-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>`;
+            case 'relatorio':
+              return `<svg class="w-[21px] h-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>`;
+            case 'edital':
+              return `<svg class="w-[21px] h-[21px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+            default:
+              return '';
+          }
+        }
+
+        // =========================================================================
+        // 8. RENDERIZAÇÃO DO CABEÇALHO E NAVEGAÇÃO
+        // =========================================================================
+        function renderChrome() {
+          const { daysRemaining } = getDerivedDates();
+
+          const deskCd = document.getElementById('header-countdown-desktop');
+          const mobCd = document.getElementById('header-countdown-mobile');
+          if (deskCd) {
+            deskCd.textContent =
+              daysRemaining > 0
+                ? `${daysRemaining}d para o TAF`
+                : daysRemaining === 0
+                  ? 'Dia do TAF'
+                  : 'TAF concluído';
+          }
+          if (mobCd) {
+            mobCd.textContent = daysRemaining >= 0 ? `-${daysRemaining}d` : 'TAF';
+          }
+
+          const deskNav = document.getElementById('desktop-nav');
+          if (deskNav) {
+            deskNav.innerHTML = NAV_TABS.map((tab) => {
+              const active = appState.activeTab === tab.id;
+              return `
+                <button type="button" data-tab="${tab.id}"
+                  class="relative py-1 whitespace-nowrap shrink-0 transition-colors ${active ? 'text-[#FBC02D] font-semibold' : 'text-white/85 hover:text-white'}">
+                  ${tab.label}
+                  ${active ? '<span class="absolute left-0 right-0 -bottom-[17px] h-0.5 bg-[#FBC02D]"></span>' : ''}
+                </button>
+              `;
+            }).join('');
+          }
+
+          const mobNav = document.getElementById('mobile-nav');
+          if (mobNav) {
+            mobNav.innerHTML = `
+              <div class="grid grid-cols-4 h-16 items-center">
+                ${NAV_TABS.map((tab) => {
+                  const active = appState.activeTab === tab.id;
+                  return `
+                    <button type="button" data-tab="${tab.id}" ${active ? 'aria-current="page"' : ''}
+                      class="min-h-[48px] flex flex-col items-center justify-center gap-1 transition-colors ${
+                        active ? 'text-[#D32F2F] dark:text-[#FBC02D]' : 'text-[#5C6470] dark:text-[#9CA3AF]'
+                      }">
+                      ${tabIconSVG(tab.id)}
+                      <span class="text-[11px] font-semibold tracking-tight leading-none whitespace-nowrap">${tab.mobileLabel}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          }
+
+          document.querySelectorAll('[data-tab]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              appState.activeTab = btn.getAttribute('data-tab');
+              renderChrome();
+              renderMain();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+          });
+        }
+
+        // =========================================================================
+        // 9. ABA 1: TREINO DIÁRIO (PLACAR + MOTIVAÇÃO + CRONOGRAMA + CRONÔMETRO + RADAR)
+        // =========================================================================
+        function buildScoreBannerHTML(simulation) {
+          const scorePercent = Math.min(100, (simulation.totalPoints / MAX_TOTAL_POINTS) * 100);
+          const cutoffPercent = (APPROVAL_MIN_POINTS / MAX_TOTAL_POINTS) * 100;
+          const statusColor = simulation.approved
+            ? 'text-emerald-700 dark:text-emerald-400'
+            : simulation.zeroPointExercises.length > 0
+              ? 'text-[#D32F2F] dark:text-[#EF5350]'
+              : 'text-[#B45309] dark:text-[#FBC02D]';
+          const barColor = simulation.approved
+            ? 'bg-emerald-600 dark:bg-emerald-500'
+            : simulation.zeroPointExercises.length > 0
+              ? 'bg-[#D32F2F]'
+              : 'bg-[#F57F17] dark:bg-[#FBC02D]';
+          const icon = simulation.approved
+            ? `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`
+            : `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`;
+
+          return `
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="text-xs font-semibold text-[#5C6470] dark:text-[#9CA3AF]">
+                  Pontuação Simulada Oficial · CBMRR Edital nº 01/2026
+                </p>
+                <div class="mt-1.5 flex items-baseline gap-2.5">
+                  <span class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#1A1A1A] dark:text-white tabular-nums leading-none">
+                    ${simulation.totalPoints}
+                  </span>
+                  <span class="font-mono tabular-nums text-base sm:text-lg font-semibold text-[#5C6470] dark:text-[#9CA3AF]">
+                    / ${MAX_TOTAL_POINTS} pts
+                  </span>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold ${statusColor}">
+                  ${icon}
+                  <span>${escapeHTML(simulation.statusLabel)}</span>
+                </div>
+                <p class="mt-1 text-xs text-[#5C6470] dark:text-[#9CA3AF] font-mono tabular-nums">
+                  ${simulation.recordedCount}/6 provas avaliadas
+                </p>
+              </div>
+            </div>
+            <div class="mt-5">
+              <div class="relative h-3 w-full rounded-full bg-[#ECEFF2] dark:bg-[#2A2E37] overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300 ${barColor}" style="width: ${scorePercent}%"></div>
+                <div title="Mínimo oficial: 18 pontos" class="absolute top-0 bottom-0 w-0.5 bg-[#1A1A1A] dark:bg-white" style="left: ${cutoffPercent}%"></div>
+              </div>
+              <div class="mt-2 flex items-center justify-between text-xs text-[#5C6470] dark:text-[#9CA3AF]">
+                <span>${escapeHTML(simulation.statusSublabel)}</span>
+                <span class="font-mono tabular-nums shrink-0 ml-2 font-semibold text-[#1A1A1A] dark:text-[#E5E7EB]">Corte: 18 pts</span>
+              </div>
+            </div>
+          `;
+        }
+
+        function buildPriorityRadarHTML(simulation, radar) {
+          if (simulation.recordedCount === 0) {
+            return `
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-[#FBC02D]/15 text-[#B45309] dark:text-[#FBC02D] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-[#1A1A1A] dark:text-[#F5F6F8] leading-tight">Radar de Prioridades</h3>
+                  <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">Diagnóstico automático das últimas marcas</p>
+                </div>
+              </div>
+              <div class="mt-4 py-6 px-4 rounded-xl bg-[#F8F9FA] dark:bg-[#15171B] text-center">
+                <p class="text-sm font-medium text-[#1A1A1A] dark:text-[#F5F6F8]">Nenhuma marca registrada ainda</p>
+                <p class="mt-1 text-xs text-[#5C6470] dark:text-[#9CA3AF] leading-relaxed">
+                  Assim que você lançar seu primeiro treino, o radar classificará automaticamente quais exercícios precisam de foco prioritário e em quais você já está mandando bem.
+                </p>
+              </div>
+            `;
+          }
+
+          const attentionList =
+            radar.needsAttention.length === 0
+              ? `<p class="text-xs text-[#5C6470] dark:text-[#9CA3AF] py-2">Nenhum exercício em zona crítica ou de queda entre os registrados.</p>`
+              : `<ul class="divide-y divide-[#ECEFF2] dark:divide-[#282C34]">
+                  ${radar.needsAttention
+                    .map((item) => {
+                      const def = EXERCISE_MAP[item.exerciseId];
+                      return `
+                        <li class="py-2.5 first:pt-0 last:pb-0 flex items-start justify-between gap-3">
+                          <div class="min-w-0">
+                            <p class="text-sm font-semibold text-[#1A1A1A] dark:text-[#F5F6F8] truncate">${def.shortName}</p>
+                            <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF] mt-0.5 leading-snug">${escapeHTML(item.reason)}</p>
+                          </div>
+                          <div class="text-right shrink-0 font-mono tabular-nums">
+                            <p class="text-sm font-bold text-[#1A1A1A] dark:text-[#F5F6F8]">${item.value !== null ? formatExerciseValue(item.exerciseId, item.value) : '—'}</p>
+                            <p class="text-xs font-semibold ${item.points === 0 ? 'text-[#D32F2F] dark:text-[#EF5350]' : 'text-[#B45309] dark:text-[#FBC02D]'}">${item.points},00 pts</p>
+                          </div>
+                        </li>
+                      `;
+                    })
+                    .join('')}
+                </ul>`;
+
+          const goodList =
+            radar.doingWell.length === 0
+              ? `<p class="text-xs text-[#5C6470] dark:text-[#9CA3AF] py-2">Alcance 3+ pontos ou engate uma sequência de melhora para destacar provas aqui.</p>`
+              : `<ul class="divide-y divide-[#ECEFF2] dark:divide-[#282C34]">
+                  ${radar.doingWell
+                    .map((item) => {
+                      const def = EXERCISE_MAP[item.exerciseId];
+                      return `
+                        <li class="py-2.5 first:pt-0 last:pb-0 flex items-start justify-between gap-3">
+                          <div class="min-w-0">
+                            <p class="text-sm font-semibold text-[#1A1A1A] dark:text-[#F5F6F8] truncate">${def.shortName}</p>
+                            <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF] mt-0.5 leading-snug">${escapeHTML(item.reason)}</p>
+                          </div>
+                          <div class="text-right shrink-0 font-mono tabular-nums">
+                            <p class="text-sm font-bold text-[#1A1A1A] dark:text-[#F5F6F8]">${formatExerciseValue(item.exerciseId, item.value)}</p>
+                            <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">${item.points},00 pts</p>
+                          </div>
+                        </li>
+                      `;
+                    })
+                    .join('')}
+                </ul>`;
+
+          const missingHTML =
+            simulation.missingExercises.length > 0
+              ? `<div class="h-px bg-[#ECEFF2] dark:bg-[#282C34]"></div>
+                 <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">
+                   Ainda sem registro: <span class="font-medium text-[#1A1A1A] dark:text-[#E5E7EB]">${simulation.missingExercises.map((id) => EXERCISE_MAP[id].shortName).join(' · ')}</span>
+                 </p>`
+              : '';
+
+          return `
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-[#FBC02D]/15 text-[#B45309] dark:text-[#FBC02D] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-[#1A1A1A] dark:text-[#F5F6F8] leading-tight">Radar de Prioridades</h3>
+                <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">Diagnóstico automático das últimas marcas</p>
+              </div>
+            </div>
+            <div class="mt-4 space-y-5">
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold text-[#B71C1C] dark:text-[#FCA5A5] mb-2.5">
+                  <span class="flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Precisam de Atenção
+                  </span>
+                  <span class="font-mono tabular-nums text-[#5C6470] dark:text-[#9CA3AF]">${radar.needsAttention.length}</span>
+                </div>
+                ${attentionList}
+              </div>
+              <div class="h-px bg-[#ECEFF2] dark:bg-[#282C34]"></div>
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-2.5">
+                  <span class="flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Mandando Bem
+                  </span>
+                  <span class="font-mono tabular-nums text-[#5C6470] dark:text-[#9CA3AF]">${radar.doingWell.length}</span>
+                </div>
+                ${goodList}
+              </div>
+              ${missingHTML}
+            </div>
+          `;
+        }
+
+        function buildExerciseFeedbackHTML(exercise, dateISO, currentValue, latestValid) {
+          const hasValue = typeof currentValue === 'number' && Number.isFinite(currentValue);
+          if (!hasValue) {
+            return `
+              <p class="mt-2 text-xs text-[#717A87] dark:text-[#8E96A4]">
+                ${
+                  latestValid.value !== null && latestValid.date
+                    ? `Última marca válida: ${formatExerciseValue(exercise.id, latestValid.value)} em ${formatShortDateBR(latestValid.date)} · Deixe em branco se não treinou hoje`
+                    : 'Em branco (não treinou hoje — não conta como piora)'
+                }
+              </p>
+            `;
+          }
+
+          const pts = calculateExercisePoints(exercise.id, currentValue);
+          const hint = getNextLevelHint(exercise.id, currentValue);
+          const cmp = getComparisonForDate(appState.data.logs, dateISO, exercise.id);
+          const ptsColor =
+            pts === 0
+              ? 'text-[#D32F2F] dark:text-[#EF5350]'
+              : pts >= 3
+                ? 'text-emerald-700 dark:text-emerald-400'
+                : 'text-[#B45309] dark:text-[#FBC02D]';
+
+          let cmpHTML = '';
+          if (cmp) {
+            if (cmp.status === 'melhorou') {
+              cmpHTML = `<span class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                <span>Melhorou (${escapeHTML(cmp.deltaFormatted)})</span>
+              </span>`;
+            } else if (cmp.status === 'piorou') {
+              cmpHTML = `<span class="inline-flex items-center gap-1 text-[#D32F2F] dark:text-[#EF5350]">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg>
+                <span>Piorou (${escapeHTML(cmp.deltaFormatted)})</span>
+              </span>`;
+            } else {
+              cmpHTML = `<span class="inline-flex items-center gap-1 text-[#B45309] dark:text-[#FBC02D]">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Manteve a marca anterior</span>
+              </span>`;
+            }
+            cmpHTML = `<div class="mt-2 flex items-center gap-1.5 text-xs font-semibold">${cmpHTML}<span class="font-normal text-[#717A87] dark:text-[#8E96A4]">vs. ${formatShortDateBR(cmp.previousDate)}</span></div>`;
+          }
+
+          return `
+            <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+              <span class="font-mono tabular-nums font-bold ${ptsColor}">
+                ${formatExerciseValue(exercise.id, currentValue)} = ${formatPointsBR(pts)}${pts === 0 ? ' (Eliminatória)' : ''}
+              </span>
+              <span aria-hidden="true" class="text-[#CBD2D9] dark:text-[#3A404B]">·</span>
+              <span class="text-[#4B5563] dark:text-[#CBD5E1]">${escapeHTML(hint)}</span>
+            </div>
+            ${cmpHTML}
+          `;
+        }
+
+        function renderStopwatchSection() {
+          const container = document.getElementById('stopwatch-container');
+          if (!container) return;
+          const t = appState.timer;
+          const cfg = TIMER_MODES[t.mode];
+
+          container.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-[#D32F2F]/10 dark:bg-[#D32F2F]/20 text-[#D32F2F] dark:text-[#EF5350] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-base font-bold text-[#1A1A1A] dark:text-[#F5F6F8] leading-tight">Cronômetro de Prova</h3>
+                <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF] truncate">${cfg.subtitle}</p>
+              </div>
+            </div>
+
+            <div role="tablist" aria-label="Modalidade do cronômetro" class="mt-4 grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#F4F5F7] dark:bg-[#121316]">
+              ${Object.entries(TIMER_MODES)
+                .map(([key, item]) => {
+                  const active = t.mode === key;
+                  return `<button type="button" role="tab" aria-selected="${active}" data-timer-mode="${key}"
+                    class="min-h-[40px] px-2 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap truncate ${
+                      active
+                        ? 'bg-white dark:bg-[#262930] text-[#1A1A1A] dark:text-[#F5F6F8] shadow-sm'
+                        : 'text-[#5C6470] dark:text-[#9CA3AF] hover:text-[#1A1A1A] dark:hover:text-white'
+                    }">${item.shortLabel}</button>`;
+                })
+                .join('')}
+            </div>
+
+            <div class="mt-4 rounded-xl bg-[#1A1A1A] dark:bg-[#0D0E10] px-4 py-5 text-center border border-[#2C3038]">
+              <div id="timer-readout" class="font-mono tabular-nums text-4xl sm:text-5xl font-bold tracking-tight text-[#E5E7EB]"></div>
+              <div class="mt-3 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div id="timer-progress-bar" class="h-full bg-[#D32F2F] transition-all duration-100" style="width: 0%"></div>
+              </div>
+              <div id="timer-subreadout" class="mt-2.5 flex items-center justify-center gap-2 text-xs text-[#9CA3AF] font-mono tabular-nums"></div>
+            </div>
+
+            <div class="mt-4 flex items-center gap-2.5">
+              <button id="timer-start-pause-btn" type="button"
+                class="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors whitespace-nowrap ${
+                  t.isRunning
+                    ? 'bg-[#FBC02D] text-[#1A1A1A] hover:bg-[#F9A825]'
+                    : 'bg-[#D32F2F] text-white hover:bg-[#B71C1C]'
+                }">
+                ${
+                  t.isRunning
+                    ? `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg><span>Pausar</span>`
+                    : `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>${t.elapsedMs > 0 && !t.finished ? 'Retomar' : 'Iniciar'}</span>`
+                }
+              </button>
+              <button id="timer-reset-btn" type="button" aria-label="Zerar cronômetro"
+                class="min-h-[44px] min-w-[44px] px-3.5 py-2.5 rounded-xl border border-[#D4D8DF] dark:border-[#343942] text-[#1A1A1A] dark:text-[#F5F6F8] hover:bg-[#F4F5F7] dark:hover:bg-[#262930] transition-colors flex items-center justify-center gap-1.5 text-sm font-medium">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                <span class="hidden sm:inline">Zerar</span>
+              </button>
+            </div>
+
+            <button id="timer-apply-swim-btn" type="button"
+              class="hidden mt-2.5 w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[#D32F2F]/30 dark:border-[#EF5350]/35 bg-[#D32F2F]/5 dark:bg-[#D32F2F]/15 text-[#B71C1C] dark:text-[#FCA5A5] hover:bg-[#D32F2F]/10 text-sm font-semibold items-center justify-center gap-2 transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              <span></span>
+            </button>
+          `;
+
+          updateTimerDOM();
+
+          container.querySelectorAll('[data-timer-mode]').forEach((btn) => {
+            btn.addEventListener('click', () => switchTimerMode(btn.getAttribute('data-timer-mode')));
+          });
+          document.getElementById('timer-start-pause-btn')?.addEventListener('click', toggleTimerStartPause);
+          document.getElementById('timer-reset-btn')?.addEventListener('click', resetTimer);
+          document.getElementById('timer-apply-swim-btn')?.addEventListener('click', applySwimTimeFromTimer);
+        }
+
+        function refreshDailyLivePanels(changedExerciseId) {
+          const { activeDateISO, safeSelectedDay } = getDerivedDates();
+          const simulation = computeOverallSimulation(appState.data.logs);
+          const radar = computePriorityRadar(simulation);
+          const activeRecord = appState.data.logs[activeDateISO] || {};
+
+          const scoreEl = document.getElementById('simulation-score-card');
+          if (scoreEl) scoreEl.innerHTML = buildScoreBannerHTML(simulation);
+
+          const radarEl = document.getElementById('priority-radar-card');
+          if (radarEl) radarEl.innerHTML = buildPriorityRadarHTML(simulation, radar);
+
+          if (changedExerciseId) {
+            const ex = EXERCISE_MAP[changedExerciseId];
+            const val = activeRecord[changedExerciseId];
+            const fbEl = document.getElementById(`feedback-${changedExerciseId}`);
+            if (fbEl) {
+              fbEl.innerHTML = buildExerciseFeedbackHTML(ex, activeDateISO, val, simulation.latestByExercise[ex.id]);
+            }
+
+            const inputEl = document.getElementById(`input-${changedExerciseId}`);
+            const clearBtn = document.getElementById(`clear-${changedExerciseId}`);
+            if (clearBtn) {
+              clearBtn.classList.toggle('hidden', !inputEl || inputEl.value === '');
+            }
+            if (inputEl) {
+              const hasVal = typeof val === 'number' && Number.isFinite(val);
+              const pts = hasVal ? calculateExercisePoints(ex.id, val) : null;
+              inputEl.classList.remove(
+                'border-[#D32F2F]', 'border-emerald-500/70', 'dark:border-emerald-500/60',
+                'border-[#D4D8DF]', 'dark:border-[#343942]'
+              );
+              if (hasVal && pts === 0) {
+                inputEl.classList.add('border-[#D32F2F]');
+              } else if (hasVal && pts >= 3) {
+                inputEl.classList.add('border-emerald-500/70', 'dark:border-emerald-500/60');
+              } else {
+                inputEl.classList.add('border-[#D4D8DF]', 'dark:border-[#343942]');
+              }
+            }
+          }
+
+          // Atualiza botão "Limpar dia" e indicador verde no chip do dia ativo
+          const filledCount = Object.values(activeRecord).filter((v) => typeof v === 'number' && Number.isFinite(v)).length;
+          const clearDayBtn = document.getElementById('clear-day-btn');
+          if (clearDayBtn) clearDayBtn.classList.toggle('hidden', filledCount === 0);
+
+          const activeChipDot = document.getElementById(`day-dot-${safeSelectedDay}`);
+          if (activeChipDot) activeChipDot.classList.toggle('hidden', filledCount === 0);
+        }
+
+        function buildExerciseRowHTML(ex, activeDateISO, activeRecord, simulation) {
+          const val = activeRecord[ex.id];
+          const hasVal = typeof val === 'number' && Number.isFinite(val);
+          const inputVal = hasVal ? (ex.decimals > 0 ? val.toFixed(ex.decimals).replace('.', ',') : String(val)) : '';
+          const pts = hasVal ? calculateExercisePoints(ex.id, val) : null;
+          const borderClass =
+            hasVal && pts === 0
+              ? 'border-[#D32F2F]'
+              : hasVal && pts >= 3
+                ? 'border-emerald-500/70 dark:border-emerald-500/60'
+                : 'border-[#D4D8DF] dark:border-[#343942]';
+
+          return `
+            <div class="py-4 first:pt-1 last:pb-1">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-baseline justify-between sm:justify-start gap-2.5">
+                    <label for="input-${ex.id}" class="text-sm sm:text-[15px] font-bold text-[#1A1A1A] dark:text-[#F5F6F8]">
+                      ${ex.name}
+                    </label>
+                    <span class="text-xs text-[#5C6470] dark:text-[#9CA3AF] whitespace-nowrap">${ex.unit}</span>
+                  </div>
+                  <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#5C6470] dark:text-[#9CA3AF]">
+                    <span>${ex.minCutoffLabel}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>${ex.idealGoalLabel}</span>
+                  </div>
+                  <div id="feedback-${ex.id}">
+                    ${buildExerciseFeedbackHTML(ex, activeDateISO, val, simulation.latestByExercise[ex.id])}
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:w-44 shrink-0">
+                  <div class="relative flex-1">
+                    <input
+                      id="input-${ex.id}"
+                      data-exercise-input="${ex.id}"
+                      type="text"
+                      inputmode="${ex.decimals > 0 ? 'decimal' : 'numeric'}"
+                      value="${escapeHTML(inputVal)}"
+                      placeholder="${ex.placeholder}"
+                      class="w-full min-h-[44px] rounded-xl border px-3.5 pr-9 font-mono tabular-nums text-base font-semibold bg-[#F8F9FA] dark:bg-[#121316] text-[#1A1A1A] dark:text-[#F5F6F8] placeholder:text-[#9AA3B0] dark:placeholder:text-[#555D6B] focus:outline-none focus:ring-2 focus:ring-[#D32F2F]/20 transition-colors ${borderClass}"
+                    />
+                    <button
+                      id="clear-${ex.id}"
+                      type="button"
+                      data-clear-exercise="${ex.id}"
+                      aria-label="Limpar ${ex.shortName}"
+                      class="${inputVal === '' ? 'hidden' : ''} absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-lg text-[#717A87] hover:text-[#1A1A1A] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10"
+                    >
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                  </div>
+                  <span class="text-xs font-mono font-semibold text-[#5C6470] dark:text-[#9CA3AF] w-8 shrink-0">${ex.unitShort}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderDailyView(mainEl) {
+          const { todayISO, totalDays, daysRemaining, todayDayNumber, visibleDaysCount, safeSelectedDay, activeDateISO } = getDerivedDates();
+          const { settings, logs } = appState.data;
+          const activeRecord = logs[activeDateISO] || {};
+          const filledCount = Object.values(activeRecord).filter((v) => typeof v === 'number' && Number.isFinite(v)).length;
+
+          const simulation = computeOverallSimulation(logs);
+          const radar = computePriorityRadar(simulation);
+
+          const journeyElapsed = Math.max(0, Math.min(totalDays, diffDaysISO(settings.startDate, todayISO) + 1));
+          const journeyPercent = totalDays > 0 ? Math.min(100, Math.max(0, Math.round((journeyElapsed / totalDays) * 100))) : 0;
+
+          const dayChipsHTML = Array.from({ length: visibleDaysCount }, (_, idx) => {
+            const dNum = idx + 1;
+            const iso = addDaysISO(settings.startDate, dNum - 1);
+            const { weekday, dayMonth } = formatDayChipDate(iso);
+            const isSelected = dNum === safeSelectedDay;
+            const isToday = iso === todayISO;
+            const hasEntries = Boolean(logs[iso] && Object.values(logs[iso]).some((v) => typeof v === 'number' && Number.isFinite(v)));
+
+            return `
+              <button type="button" data-select-day="${dNum}"
+                class="min-w-[70px] min-h-[58px] px-2.5 py-2 rounded-xl border text-center shrink-0 transition-colors flex flex-col items-center justify-center ${
+                  isSelected
+                    ? 'bg-[#D32F2F] border-[#D32F2F] text-white'
+                    : isToday
+                      ? 'bg-[#D32F2F]/10 border-[#D32F2F]/40 text-[#B71C1C] dark:text-[#FCA5A5]'
+                      : 'bg-[#F8F9FA] dark:bg-[#15171B] border-[#E2E5E9] dark:border-[#2C3038] text-[#1A1A1A] dark:text-[#E5E7EB] hover:border-[#B71C1C]/40'
+                }">
+                <span class="text-[10px] font-semibold ${isSelected ? 'text-white/85' : 'text-[#5C6470] dark:text-[#9CA3AF]'}">${weekday} · ${dayMonth}</span>
+                <span class="mt-0.5 font-mono tabular-nums text-xs font-bold">Dia ${dNum}</span>
+                <span id="day-dot-${dNum}" class="${hasEntries ? '' : 'hidden'} mt-1 h-1 w-4 rounded-full ${isSelected ? 'bg-[#FBC02D]' : 'bg-emerald-500'}"></span>
+              </button>
+            `;
+          }).join('');
+
+          const day1Exercises = EXERCISES.filter((e) => e.examDay === 1);
+          const day2Exercises = EXERCISES.filter((e) => e.examDay === 2);
+          const nextDayDateShort = formatShortDateBR(addDaysISO(settings.startDate, visibleDaysCount));
+
+          mainEl.innerHTML = `
+            <div class="space-y-5">
+              <!-- Hero Summary Row -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                <section id="simulation-score-card" aria-label="Pontuação simulada oficial CBMRR"
+                  class="lg:col-span-7 rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-5 flex flex-col justify-between">
+                  ${buildScoreBannerHTML(simulation)}
+                </section>
+
+                <section aria-label="Jornada até o TAF e frase motivacional"
+                  class="lg:col-span-5 rounded-2xl bg-[#1A1A1A] dark:bg-[#17191D] text-white border border-[#2C3038] p-5 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 text-xs text-[#D1D5DB]">
+                      <span class="font-semibold text-[#FBC02D]">
+                        ${
+                          daysRemaining > 0
+                            ? `Faltam ${daysRemaining} ${daysRemaining === 1 ? 'dia' : 'dias'} para o TAF`
+                            : daysRemaining === 0
+                              ? 'Hoje é o dia do TAF CBMRR!'
+                              : 'Data do TAF atingida'
+                        }
+                      </span>
+                      <span class="font-mono tabular-nums">Meta: ${formatFullDateBR(settings.targetDate)}</span>
+                    </div>
+                    <div class="mt-2.5 flex items-center gap-3">
+                      <div class="flex-1 h-2 rounded-full bg-white/15 overflow-hidden">
+                        <div class="h-full rounded-full bg-gradient-to-r from-[#D32F2F] to-[#FBC02D] transition-all duration-300" style="width: ${Math.max(2, journeyPercent)}%"></div>
+                      </div>
+                      <span class="text-xs font-mono tabular-nums text-[#FBC02D] font-semibold shrink-0">${journeyPercent}%</span>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 pt-3.5 border-t border-white/10">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="flex items-start gap-2.5 min-w-0">
+                        <svg class="w-4 h-4 text-[#FBC02D] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                        <p id="motivational-quote-text" class="text-sm text-[#F3F4F6] leading-relaxed font-medium">
+                          “${escapeHTML(MOTIVATIONAL_QUOTES[appState.quoteIndex])}”
+                        </p>
+                      </div>
+                      <button id="next-quote-btn" type="button" aria-label="Gerar nova frase motivacional" title="Nova frase motivacional"
+                        class="min-h-[40px] min-w-[40px] rounded-xl bg-white/10 hover:bg-white/15 text-[#FBC02D] flex items-center justify-center shrink-0 transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <!-- Cronograma Enumerável -->
+              <section aria-label="Cronograma enumerável de treinos"
+                class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2">
+                    <button id="prev-day-btn" type="button" ${safeSelectedDay <= 1 ? 'disabled' : ''} aria-label="Dia anterior"
+                      class="min-h-[44px] min-w-[44px] rounded-xl border border-[#D4D8DF] dark:border-[#343942] flex items-center justify-center text-[#1A1A1A] dark:text-[#F5F6F8] hover:bg-[#F4F5F7] dark:hover:bg-[#262930] disabled:opacity-35 disabled:pointer-events-none transition-colors">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+
+                    <div class="px-1">
+                      <div class="flex items-baseline gap-2">
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#1A1A1A] dark:text-white leading-none tabular-nums">
+                          Dia ${safeSelectedDay}
+                        </h2>
+                        <span class="text-xs font-mono tabular-nums text-[#5C6470] dark:text-[#9CA3AF]">de ${totalDays}</span>
+                        ${activeDateISO === todayISO ? '<span class="text-xs font-bold text-[#D32F2F] dark:text-[#EF5350]">· Hoje</span>' : ''}
+                      </div>
+                      <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF] mt-0.5 capitalize">
+                        ${formatVerboseDateBR(activeDateISO)}
+                      </p>
+                    </div>
+
+                    <button id="next-day-btn" type="button" aria-label="Próximo dia"
+                      class="min-h-[44px] min-w-[44px] rounded-xl border border-[#D4D8DF] dark:border-[#343942] flex items-center justify-center text-[#1A1A1A] dark:text-[#F5F6F8] hover:bg-[#F4F5F7] dark:hover:bg-[#262930] transition-colors">
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-add-day
+                      class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#D32F2F] text-white hover:bg-[#B71C1C] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap">
+                      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                      <span>Adicionar Dia ${visibleDaysCount + 1}</span>
+                    </button>
+
+                    ${
+                      safeSelectedDay !== todayDayNumber
+                        ? `<button id="goto-today-btn" type="button" class="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#D32F2F]/40 text-[#B71C1C] dark:text-[#FCA5A5] hover:bg-[#D32F2F]/10 text-xs font-semibold transition-colors whitespace-nowrap">Ir para Hoje</button>`
+                        : ''
+                    }
+
+                    <label class="relative min-h-[44px] px-3 py-2 rounded-xl border border-[#D4D8DF] dark:border-[#343942] bg-[#F8F9FA] dark:bg-[#121316] text-xs font-semibold text-[#1A1A1A] dark:text-[#F5F6F8] flex items-center gap-2 cursor-pointer hover:bg-[#ECEFF2] dark:hover:bg-[#262930] transition-colors">
+                      <svg class="w-4 h-4 text-[#D32F2F] dark:text-[#EF5350] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                      <span class="whitespace-nowrap">Escolher data</span>
+                      <input id="jump-date-input" type="date" value="${activeDateISO}" min="${settings.startDate}" aria-label="Selecionar data no cronograma" class="absolute inset-0 opacity-0 cursor-pointer" />
+                    </label>
+                  </div>
+                </div>
+
+                ${
+                  appState.addedToastDay !== null
+                    ? `<p id="added-day-toast" role="status" class="mt-3 text-xs font-semibold text-emerald-700 dark:text-emerald-400">Dia ${appState.addedToastDay} adicionado ao seu cronograma de treinos.</p>`
+                    : ''
+                }
+
+                <div id="day-scroller" class="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                  ${dayChipsHTML}
+                  <button type="button" data-add-day
+                    class="min-w-[96px] min-h-[58px] px-3 py-2 rounded-xl border border-dashed border-[#D32F2F]/50 dark:border-[#EF5350]/50 bg-[#D32F2F]/5 dark:bg-[#D32F2F]/10 text-[#B71C1C] dark:text-[#FCA5A5] hover:bg-[#D32F2F]/10 shrink-0 transition-colors flex flex-col items-center justify-center gap-0.5">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span class="text-[11px] font-bold whitespace-nowrap">Adicionar Dia</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- Main Content Split -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- 6 Exercícios -->
+                <div class="lg:col-span-7 space-y-5">
+                  <section aria-label="Exercícios do 1º Dia de Treino"
+                    class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-5">
+                    <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-[#ECEFF2] dark:border-[#282C34]">
+                      <div>
+                        <h3 class="font-display text-xl font-bold text-[#1A1A1A] dark:text-white tracking-tight">1º Dia de Treino</h3>
+                        <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">Barra Fixa · Salto Horizontal · Corrida de 12 Minutos</p>
+                      </div>
+                      <button id="clear-day-btn" type="button"
+                        class="${filledCount === 0 ? 'hidden' : ''} min-h-[36px] px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#5C6470] dark:text-[#9CA3AF] hover:text-[#D32F2F] dark:hover:text-[#EF5350] hover:bg-[#D32F2F]/5 flex items-center gap-1.5 transition-colors whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        <span>Limpar dia</span>
+                      </button>
+                    </div>
+                    <div class="divide-y divide-[#ECEFF2] dark:divide-[#282C34]">
+                      ${day1Exercises.map((ex) => buildExerciseRowHTML(ex, activeDateISO, activeRecord, simulation)).join('')}
+                    </div>
+                  </section>
+
+                  <section aria-label="Exercícios do 2º Dia de Treino"
+                    class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-5">
+                    <div class="pb-3.5 border-b border-[#ECEFF2] dark:border-[#282C34]">
+                      <h3 class="font-display text-xl font-bold text-[#1A1A1A] dark:text-white tracking-tight">2º Dia de Treino</h3>
+                      <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">Flexão de Braços · Abdominal Supra · Natação 50m</p>
+                    </div>
+                    <div class="divide-y divide-[#ECEFF2] dark:divide-[#282C34]">
+                      ${day2Exercises.map((ex) => buildExerciseRowHTML(ex, activeDateISO, activeRecord, simulation)).join('')}
+                    </div>
+                  </section>
+
+                  <button type="button" data-add-day
+                    class="w-full min-h-[48px] px-4 py-3 rounded-2xl border border-dashed border-[#D32F2F]/50 dark:border-[#EF5350]/50 bg-white dark:bg-[#1C1E22] hover:bg-[#D32F2F]/5 dark:hover:bg-[#D32F2F]/10 text-[#B71C1C] dark:text-[#FCA5A5] text-sm font-bold flex items-center justify-center gap-2 transition-colors">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>Adicionar Dia ${visibleDaysCount + 1} de Treino (${nextDayDateShort})</span>
+                  </button>
+                </div>
+
+                <!-- Cronômetro + Radar -->
+                <div class="lg:col-span-5 space-y-5">
+                  <section id="stopwatch-container" aria-label="Cronômetro integrado de treino"
+                    class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-5"></section>
+                  <section id="priority-radar-card" aria-label="Radar de prioridades de treino"
+                    class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-5">
+                    ${buildPriorityRadarHTML(simulation, radar)}
+                  </section>
+                </div>
+              </div>
+            </div>
+          `;
+
+          renderStopwatchSection();
+
+          // Bind listeners da aba Treino Diário
+          document.getElementById('next-quote-btn')?.addEventListener('click', () => {
+            appState.quoteIndex = (appState.quoteIndex + 1) % MOTIVATIONAL_QUOTES.length;
+            const qEl = document.getElementById('motivational-quote-text');
+            if (qEl) qEl.textContent = `“${MOTIVATIONAL_QUOTES[appState.quoteIndex]}”`;
+          });
+
+          document.getElementById('prev-day-btn')?.addEventListener('click', () => selectDayNumber(safeSelectedDay - 1));
+          document.getElementById('next-day-btn')?.addEventListener('click', () => selectDayNumber(safeSelectedDay + 1));
+          document.getElementById('goto-today-btn')?.addEventListener('click', () => selectDayNumber(todayDayNumber));
+          document.getElementById('clear-day-btn')?.addEventListener('click', () => clearDayRecord(activeDateISO));
+
+          document.getElementById('jump-date-input')?.addEventListener('change', (e) => {
+            const iso = e.target.value;
+            if (!isValidISO(iso)) return;
+            const diff = diffDaysISO(settings.startDate, iso) + 1;
+            selectDayNumber(Math.max(1, diff));
+          });
+
+          document.querySelectorAll('[data-select-day]').forEach((btn) => {
+            btn.addEventListener('click', () => selectDayNumber(Number(btn.getAttribute('data-select-day'))));
+          });
+
+          document.querySelectorAll('[data-add-day]').forEach((btn) => {
+            btn.addEventListener('click', addNextTrainingDay);
+          });
+
+          document.querySelectorAll('[data-exercise-input]').forEach((input) => {
+            const exId = input.getAttribute('data-exercise-input');
+            const ex = EXERCISE_MAP[exId];
+
+            input.addEventListener('input', (e) => {
+              const raw = e.target.value;
+              if (raw === '') {
+                setExerciseValue(activeDateISO, exId, null);
+                return;
+              }
+              const cleaned = raw.replace(/[^\d.,]/g, '');
+              if (cleaned !== raw) e.target.value = cleaned;
+              const parsed = parseFloat(cleaned.replace(',', '.'));
+              if (Number.isFinite(parsed) && parsed >= 0) {
+                const val = ex.decimals === 0 ? Math.floor(parsed) : Number(parsed.toFixed(ex.decimals));
+                setExerciseValue(activeDateISO, exId, val);
+              }
+            });
+
+            input.addEventListener('blur', (e) => {
+              const stored = appState.data.logs[activeDateISO]?.[exId];
+              e.target.value =
+                typeof stored === 'number' && Number.isFinite(stored)
+                  ? ex.decimals > 0
+                    ? stored.toFixed(ex.decimals).replace('.', ',')
+                    : String(stored)
+                  : '';
+            });
+          });
+
+          document.querySelectorAll('[data-clear-exercise]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const exId = btn.getAttribute('data-clear-exercise');
+              const input = document.getElementById(`input-${exId}`);
+              if (input) input.value = '';
+              setExerciseValue(activeDateISO, exId, null);
+            });
+          });
+        }
+
+        // =========================================================================
+        // 10. ABA 2: GRÁFICOS DE EVOLUÇÃO (CHART.JS VIA CDN)
+        // =========================================================================
+        function destroyChart() {
+          if (appState.chartInstance) {
+            appState.chartInstance.destroy();
+            appState.chartInstance = null;
+          }
+        }
+
+        function renderChartsView(mainEl) {
+          destroyChart();
+          const metric = appState.selectedChartMetric;
+          const isTotal = metric === 'pontuacaoTotal';
+          const activeDef = isTotal ? null : EXERCISE_MAP[metric];
+          const isDark = appState.data.settings.theme === 'dark';
+
+          const options = [
+            { id: 'pontuacaoTotal', label: 'Pontuação Total' },
+            ...EXERCISES.map((ex) => ({ id: ex.id, label: ex.shortName })),
+          ];
+
+          const pointsData = isTotal
+            ? buildTotalScoreTimeline(appState.data.logs, appState.data.settings.startDate).map((pt) => ({
+                ...pt,
+                points: pt.value,
+              }))
+            : getSortedDatesWithExercise(appState.data.logs, metric).map((entry) => ({
+                date: entry.date,
+                dayNumber: diffDaysISO(appState.data.settings.startDate, entry.date) + 1,
+                label: formatShortDateBR(entry.date),
+                value: entry.value,
+                points: calculateExercisePoints(metric, entry.value),
+              }));
+
+          const cutoffValue = isTotal ? APPROVAL_MIN_POINTS : activeDef.minCutoffValue;
+          const idealValue = isTotal ? 24 : activeDef.idealGoalValue;
+          const cutoffText = isTotal ? 'Mínimo (18 pts)' : `Corte 1 pt (${formatExerciseValue(activeDef.id, cutoffValue)})`;
+          const idealText = isTotal ? 'Meta forte (24 pts)' : `Meta 3 pts (${formatExerciseValue(activeDef.id, idealValue)})`;
+
+          let statsHTML = '';
+          if (pointsData.length > 0) {
+            const first = pointsData[0];
+            const last = pointsData[pointsData.length - 1];
+            let best = pointsData[0];
+            for (const pt of pointsData) {
+              if (activeDef?.lowerIsBetter ? pt.value < best.value : pt.value > best.value) best = pt;
+            }
+            let evolLabel = 'Primeiro registro';
+            let evolColor = 'text-[#1A1A1A] dark:text-white';
+            if (pointsData.length >= 2) {
+              if (isTotal) {
+                const diff = last.value - first.value;
+                evolLabel = diff === 0 ? 'Manteve' : `${diff > 0 ? '+' : ''}${diff} pts`;
+                evolColor = diff > 0 ? 'text-emerald-700 dark:text-emerald-400' : diff < 0 ? 'text-[#D32F2F] dark:text-[#EF5350]' : evolColor;
+              } else {
+                const cmp = compareExerciseValues(activeDef.id, last.value, first.value, first.date);
+                evolLabel = cmp.deltaFormatted;
+                evolColor =
+                  cmp.status === 'melhorou'
+                    ? 'text-emerald-700 dark:text-emerald-400'
+                    : cmp.status === 'piorou'
+                      ? 'text-[#D32F2F] dark:text-[#EF5350]'
+                      : evolColor;
+              }
+            }
+
+            const bestFmt = isTotal ? `${best.value}/${MAX_TOTAL_POINTS} pts` : formatExerciseValue(activeDef.id, best.value);
+            const lastFmt = isTotal ? `${last.value}/${MAX_TOTAL_POINTS} pts` : formatExerciseValue(activeDef.id, last.value);
+
+            statsHTML = `
+              <section aria-label="Resumo estatístico" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-4">
+                  <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">Melhor Marca</p>
+                  <p class="mt-1 font-mono tabular-nums text-xl font-bold text-[#1A1A1A] dark:text-white">${bestFmt}</p>
+                  <p class="mt-0.5 text-xs text-[#717A87] dark:text-[#8E96A4]">em ${formatShortDateBR(best.date)}</p>
+                </div>
+                <div class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-4">
+                  <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">Última Marca</p>
+                  <p class="mt-1 font-mono tabular-nums text-xl font-bold text-[#1A1A1A] dark:text-white">${lastFmt}</p>
+                  <p class="mt-0.5 text-xs text-[#717A87] dark:text-[#8E96A4] font-mono tabular-nums">${isTotal ? 'Soma simulada' : formatPointsBR(last.points)}</p>
+                </div>
+                <div class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-4">
+                  <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">Evolução Geral</p>
+                  <p class="mt-1 font-mono tabular-nums text-xl font-bold ${evolColor}">${escapeHTML(evolLabel)}</p>
+                  <p class="mt-0.5 text-xs text-[#717A87] dark:text-[#8E96A4]">1º treino vs. último</p>
+                </div>
+                <div class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-4">
+                  <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">Sessões Registradas</p>
+                  <p class="mt-1 font-mono tabular-nums text-xl font-bold text-[#1A1A1A] dark:text-white">${pointsData.length}</p>
+                  <p class="mt-0.5 text-xs text-[#717A87] dark:text-[#8E96A4]">${pointsData.length === 1 ? 'treino salvo' : 'treinos salvos'}</p>
+                </div>
+              </section>
+            `;
+          }
+
+          mainEl.innerHTML = `
+            <div class="space-y-5">
+              <section class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-5">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                  <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#1A1A1A] dark:text-white tracking-tight">Gráficos de Evolução</h2>
+                    <p class="text-xs sm:text-sm text-[#5C6470] dark:text-[#9CA3AF] mt-0.5">
+                      Compare sua curva treino a treino com a linha de corte mínima e a meta de 3 pontos.
+                    </p>
+                  </div>
+                  ${activeDef?.lowerIsBetter ? '<p class="text-xs font-medium text-[#B45309] dark:text-[#FBC02D]">Na natação, linha descendo indica melhora (menor tempo).</p>' : ''}
+                </div>
+
+                <div role="tablist" aria-label="Selecionar exercício" class="mt-4 flex flex-wrap gap-2">
+                  ${options
+                    .map((opt) => {
+                      const active = metric === opt.id;
+                      return `<button type="button" role="tab" aria-selected="${active}" data-chart-metric="${opt.id}"
+                        class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap ${
+                          active
+                            ? 'bg-[#D32F2F] text-white'
+                            : 'bg-[#F4F5F7] dark:bg-[#121316] text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#1A1A1A] dark:hover:text-white border border-transparent hover:border-[#D4D8DF] dark:hover:border-[#343942]'
+                        }">${opt.label}</button>`;
+                    })
+                    .join('')}
+                </div>
+              </section>
+
+              <section class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-5">
+                <div class="mb-4">
+                  <h3 class="text-base font-bold text-[#1A1A1A] dark:text-[#F5F6F8]">
+                    ${isTotal ? 'Pontuação Total Simulada (0 a 30 pts)' : activeDef.name}
+                  </h3>
+                  <div class="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#5C6470] dark:text-[#9CA3AF]">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="inline-block w-4 border-t-2 border-dashed border-[#D32F2F]"></span>
+                      <span>${cutoffText}</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="inline-block w-4 border-t-2 border-dashed border-emerald-600 dark:border-emerald-400"></span>
+                      <span>${idealText}</span>
+                    </span>
+                  </div>
+                </div>
+
+                ${
+                  pointsData.length === 0
+                    ? `<div class="py-14 px-4 rounded-xl bg-[#F8F9FA] dark:bg-[#15171B] text-center">
+                        <div class="w-11 h-11 rounded-2xl bg-[#D32F2F]/10 text-[#D32F2F] dark:text-[#EF5350] flex items-center justify-center mx-auto">
+                          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                        </div>
+                        <p class="mt-3 text-sm font-bold text-[#1A1A1A] dark:text-[#F5F6F8]">
+                          Ainda não há dados para ${isTotal ? 'a pontuação total' : activeDef.shortName}
+                        </p>
+                        <p class="mt-1 text-xs text-[#5C6470] dark:text-[#9CA3AF] max-w-sm mx-auto leading-relaxed">
+                          Registre pelo menos um treino na aba Treino Diário para visualizar sua linha de evolução comparada às metas do edital CBMRR.
+                        </p>
+                        <button type="button" data-goto-daily
+                          class="mt-4 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#D32F2F] hover:bg-[#B71C1C] text-white text-xs font-semibold inline-flex items-center gap-2 transition-colors">
+                          <span>Registrar primeiro treino</span>
+                          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </button>
+                      </div>`
+                    : `<div class="relative w-full h-[300px] sm:h-[340px]"><canvas id="evolution-chart-canvas"></canvas></div>`
+                }
+              </section>
+
+              ${statsHTML}
+            </div>
+          `;
+
+          document.querySelectorAll('[data-chart-metric]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              appState.selectedChartMetric = btn.getAttribute('data-chart-metric');
+              renderChartsView(mainEl);
+            });
+          });
+
+          document.querySelectorAll('[data-goto-daily]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              appState.activeTab = 'treino';
+              renderChrome();
+              renderMain();
+            });
+          });
+
+          if (pointsData.length > 0 && typeof Chart !== 'undefined') {
+            const canvas = document.getElementById('evolution-chart-canvas');
+            const values = pointsData.map((d) => d.value);
+            const allVals = [...values, cutoffValue, idealValue];
+            const minV = Math.min(...allVals);
+            const maxV = Math.max(...allVals);
+
+            let yMin = 0;
+            let yMax = MAX_TOTAL_POINTS;
+            if (!isTotal) {
+              if (metric === 'barraFixa') {
+                yMin = 0;
+                yMax = Math.max(6, Math.ceil(maxV + 1));
+              } else if (metric === 'saltoHorizontal') {
+                yMin = Number(Math.max(1.0, minV - 0.15).toFixed(2));
+                yMax = Number(Math.max(1.95, maxV + 0.12).toFixed(2));
+              } else if (metric === 'corrida12Min') {
+                yMin = Math.max(0, Math.floor((minV - 150) / 100) * 100);
+                yMax = Math.max(2500, Math.ceil((maxV + 150) / 100) * 100);
+              } else if (metric === 'flexaoBracos') {
+                yMin = Math.max(0, Math.floor(minV - 3));
+                yMax = Math.max(24, Math.ceil(maxV + 3));
+              } else if (metric === 'abdominalSupra') {
+                yMin = Math.max(0, Math.floor(minV - 5));
+                yMax = Math.max(48, Math.ceil(maxV + 4));
+              } else if (metric === 'natacao50m') {
+                yMin = Math.max(25, Math.floor(minV - 4));
+                yMax = Math.max(60, Math.ceil(maxV + 4));
+              }
+            }
+
+            const referenceLinesPlugin = {
+              id: 'cbmrrReferenceLines',
+              afterDatasetsDraw(chart) {
+                const { ctx, chartArea, scales } = chart;
+                if (!chartArea || !scales.y) return;
+                const drawLine = (val, color, text, labelAbove) => {
+                  const y = scales.y.getPixelForValue(val);
+                  if (y < chartArea.top - 4 || y > chartArea.bottom + 4) return;
+                  ctx.save();
+                  ctx.beginPath();
+                  ctx.setLineDash([6, 4]);
+                  ctx.strokeStyle = color;
+                  ctx.lineWidth = 1.75;
+                  ctx.moveTo(chartArea.left, y);
+                  ctx.lineTo(chartArea.right, y);
+                  ctx.stroke();
+                  ctx.setLineDash([]);
+                  ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+                  ctx.fillStyle = color;
+                  ctx.textAlign = 'right';
+                  ctx.fillText(text, chartArea.right - 4, labelAbove ? y - 6 : y + 13);
+                  ctx.restore();
+                };
+                drawLine(cutoffValue, isDark ? '#FCA5A5' : '#D32F2F', isTotal ? 'Corte 18 pts' : 'Corte (1 pt)', true);
+                drawLine(idealValue, isDark ? '#34D399' : '#059669', isTotal ? 'Meta 24 pts' : 'Meta (3 pts)', false);
+              },
+            };
+
+            const lineColor = isTotal ? '#F57F17' : '#D32F2F';
+            const tickColor = isDark ? '#9CA3AF' : '#5C6470';
+            const gridColor = isDark ? '#2C3038' : '#E6E9EE';
+
+            appState.chartInstance = new Chart(canvas, {
+              type: 'line',
+              data: {
+                labels: pointsData.map((d) => d.label),
+                datasets: [
+                  {
+                    label: isTotal ? 'Pontuação Total' : activeDef.name,
+                    data: pointsData.map((d) => d.value),
+                    borderColor: lineColor,
+                    backgroundColor: lineColor,
+                    borderWidth: 2.75,
+                    tension: 0.25,
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    pointBackgroundColor: lineColor,
+                    pointBorderColor: isDark ? '#1C1E22' : '#FFFFFF',
+                    pointBorderWidth: 2,
+                    pointHoverBackgroundColor: '#FBC02D',
+                    pointHoverBorderColor: '#1A1A1A',
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                  legend: { display: false },
+                  tooltip: {
+                    backgroundColor: '#1A1A1A',
+                    borderColor: '#2C3038',
+                    borderWidth: 1,
+                    titleColor: '#FBC02D',
+                    bodyColor: '#FFFFFF',
+                    padding: 12,
+                    cornerRadius: 10,
+                    callbacks: {
+                      title(items) {
+                        const idx = items[0].dataIndex;
+                        const pt = pointsData[idx];
+                        return `${pt.dayNumber >= 1 ? `Dia ${pt.dayNumber}` : 'Treino'} · ${pt.label}`;
+                      },
+                      label(item) {
+                        const pt = pointsData[item.dataIndex];
+                        return isTotal
+                          ? `${pt.value}/${MAX_TOTAL_POINTS} pontos`
+                          : `${formatExerciseValue(activeDef.id, pt.value)} (${formatPointsBR(pt.points)})`;
+                      },
+                    },
+                  },
+                },
+                scales: {
+                  x: {
+                    grid: { display: false },
+                    ticks: { color: tickColor, font: { size: 12 } },
+                    border: { color: gridColor },
+                  },
+                  y: {
+                    min: yMin,
+                    max: yMax,
+                    grid: { color: gridColor },
+                    border: { display: false },
+                    ticks: { color: tickColor, font: { size: 12 } },
+                  },
+                },
+              },
+              plugins: [referenceLinesPlugin],
+            });
+          }
+        }
+
+        // =========================================================================
+        // 11. ABA 3: RELATÓRIO SEMANAL AUTOMÁTICO
+        // =========================================================================
+        function renderWeeklyReportView(mainEl) {
+          const { settings, logs } = appState.data;
+          const weeks = buildWeeklyReports(logs, settings.startDate, settings.targetDate, getTodayISO());
+          if (!appState.selectedWeekNumber || !weeks.some((w) => w.weekNumber === appState.selectedWeekNumber)) {
+            appState.selectedWeekNumber = weeks[weeks.length - 1].weekNumber;
+          }
+          const activeWeek = weeks.find((w) => w.weekNumber === appState.selectedWeekNumber) || weeks[weeks.length - 1];
+          const totalTrainedAll = Object.values(logs).filter((rec) =>
+            Object.values(rec).some((v) => typeof v === 'number' && Number.isFinite(v))
+          ).length;
+
+          let totalDeltaHTML = `<span class="text-[#5C6470] dark:text-[#9CA3AF] font-normal">Semana base para comparação futura</span>`;
+          if (activeWeek.totalPointsDelta !== null) {
+            if (activeWeek.totalPointsDelta > 0) {
+              totalDeltaHTML = `<span class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400">+${activeWeek.totalPointsDelta} pts vs. Semana ${activeWeek.weekNumber - 1}</span>`;
+            } else if (activeWeek.totalPointsDelta < 0) {
+              totalDeltaHTML = `<span class="inline-flex items-center gap-1 text-[#D32F2F] dark:text-[#EF5350]">${activeWeek.totalPointsDelta} pts vs. Semana ${activeWeek.weekNumber - 1}</span>`;
+            } else {
+              totalDeltaHTML = `<span class="inline-flex items-center gap-1 text-[#B45309] dark:text-[#FBC02D]">Manteve a pontuação da semana anterior</span>`;
+            }
+          }
+
+          const highlightHTML = activeWeek.highlightExercise
+            ? `<p class="mt-2 font-display text-2xl font-bold text-white leading-tight">${EXERCISE_MAP[activeWeek.highlightExercise.exerciseId].shortName}</p>
+               <p class="mt-1 text-xs text-[#D1D5DB] font-mono tabular-nums">${activeWeek.highlightExercise.valueFormatted} · ${activeWeek.highlightExercise.points},00 pts</p>
+               <p class="mt-1 text-xs text-[#9CA3AF]">${escapeHTML(activeWeek.highlightExercise.reason)}</p>`
+            : `<p class="mt-2 text-sm font-semibold text-[#E5E7EB]">Sem treinos nesta semana</p>
+               <p class="mt-1 text-xs text-[#9CA3AF]">Registre seus treinos para destacar automaticamente seu melhor exercício.</p>`;
+
+          const breakdownHTML =
+            activeWeek.trainedDays === 0
+              ? `<div class="py-10 px-4 text-center">
+                  <p class="text-sm font-semibold text-[#1A1A1A] dark:text-[#F5F6F8]">Nenhum treino lançado na Semana ${activeWeek.weekNumber}</p>
+                  <p class="mt-1 text-xs text-[#5C6470] dark:text-[#9CA3AF] max-w-md mx-auto">
+                    Volte para o Treino Diário e lance as marcas executadas entre ${formatShortDateBR(activeWeek.startDate)} e ${formatShortDateBR(activeWeek.endDate)}.
+                  </p>
+                  <button type="button" data-goto-daily class="mt-4 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#D32F2F] hover:bg-[#B71C1C] text-white text-xs font-semibold inline-flex items-center gap-2 transition-colors">
+                    <span>Ir para Treino Diário</span>
+                  </button>
+                </div>`
+              : `<div class="divide-y divide-[#ECEFF2] dark:divide-[#282C34]">
+                  ${activeWeek.exercises
+                    .map((item) => {
+                      const def = EXERCISE_MAP[item.exerciseId];
+                      const ptsColor =
+                        item.bestPoints === null
+                          ? 'text-[#717A87] dark:text-[#8E96A4]'
+                          : item.bestPoints === 0
+                            ? 'text-[#D32F2F] dark:text-[#EF5350]'
+                            : item.bestPoints >= 3
+                              ? 'text-emerald-700 dark:text-emerald-400'
+                              : 'text-[#B45309] dark:text-[#FBC02D]';
+                      let deltaBadge = `<span class="font-normal text-[#717A87] dark:text-[#8E96A4]">${item.bestValue !== null ? 'Base inicial' : '—'}</span>`;
+                      if (item.deltaStatus === 'melhorou') {
+                        deltaBadge = `<span class="text-emerald-700 dark:text-emerald-400">↑ ${escapeHTML(item.deltaFormatted)}</span>`;
+                      } else if (item.deltaStatus === 'piorou') {
+                        deltaBadge = `<span class="text-[#D32F2F] dark:text-[#EF5350]">↓ ${escapeHTML(item.deltaFormatted)}</span>`;
+                      } else if (item.deltaStatus === 'manteve') {
+                        deltaBadge = `<span class="text-[#B45309] dark:text-[#FBC02D]">= Manteve</span>`;
+                      }
+                      return `
+                        <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                          <div class="min-w-0">
+                            <p class="text-sm font-bold text-[#1A1A1A] dark:text-[#F5F6F8]">${def.name}</p>
+                            <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">
+                              ${def.examDay}º Dia de Treino · ${item.sessionsCount === 0 ? 'Não treinado na semana' : `${item.sessionsCount} ${item.sessionsCount === 1 ? 'sessão' : 'sessões'}`}
+                            </p>
+                          </div>
+                          <div class="flex items-center justify-between sm:justify-end gap-4 font-mono tabular-nums">
+                            <div class="text-left sm:text-right">
+                              <p class="text-sm font-bold text-[#1A1A1A] dark:text-white">${item.bestValue !== null ? formatExerciseValue(item.exerciseId, item.bestValue) : '—'}</p>
+                              <p class="text-xs font-semibold ${ptsColor}">${item.bestPoints !== null ? `${item.bestPoints},00 pts` : 'Sem nota'}</p>
+                            </div>
+                            <div class="w-28 text-right text-xs font-sans font-semibold">${deltaBadge}</div>
+                          </div>
+                        </div>
+                      `;
+                    })
+                    .join('')}
+                </div>`;
+
+          mainEl.innerHTML = `
+            <div class="space-y-5">
+              <section class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-5">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                  <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#1A1A1A] dark:text-white tracking-tight">Relatório Semanal</h2>
+                    <p class="text-xs sm:text-sm text-[#5C6470] dark:text-[#9CA3AF] mt-0.5">
+                      Consolidação automática a cada ciclo de 7 dias comparando evolução semana a semana.
+                    </p>
+                  </div>
+                  <p class="text-xs font-mono tabular-nums text-[#5C6470] dark:text-[#9CA3AF]">
+                    Total acumulado: ${totalTrainedAll} ${totalTrainedAll === 1 ? 'dia treinado' : 'dias treinados'}
+                  </p>
+                </div>
+
+                <div role="tablist" aria-label="Selecionar semana" class="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                  ${weeks
+                    .map((w) => {
+                      const active = w.weekNumber === activeWeek.weekNumber;
+                      return `<button type="button" role="tab" aria-selected="${active}" data-select-week="${w.weekNumber}"
+                        class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 transition-colors whitespace-nowrap ${
+                          active
+                            ? 'bg-[#D32F2F] text-white'
+                            : 'bg-[#F4F5F7] dark:bg-[#121316] text-[#4B5563] dark:text-[#CBD5E1] hover:text-[#1A1A1A] dark:hover:text-white'
+                        }">
+                        Semana ${w.weekNumber} <span class="ml-1 font-mono tabular-nums ${active ? 'text-white/85' : 'text-[#717A87] dark:text-[#8E96A4]'}">(${w.trainedDays}/7)</span>
+                      </button>`;
+                    })
+                    .join('')}
+                </div>
+              </section>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-5">
+                  <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">Frequência · Semana ${activeWeek.weekNumber}</p>
+                  <p class="mt-2 font-display text-3xl font-bold text-[#1A1A1A] dark:text-white tabular-nums">${activeWeek.trainedDays} / 7 dias</p>
+                  <p class="mt-1 text-xs text-[#5C6470] dark:text-[#9CA3AF] font-mono tabular-nums">
+                    Dia ${activeWeek.dayStart} ao Dia ${activeWeek.dayEnd} · ${formatShortDateBR(activeWeek.startDate)} – ${formatShortDateBR(activeWeek.endDate)}
+                  </p>
+                </div>
+
+                <div class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-5">
+                  <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">Pontuação Simulada no Fechamento</p>
+                  <p class="mt-2 font-display text-3xl font-bold text-[#1A1A1A] dark:text-white tabular-nums">${activeWeek.simulatedTotalEndOfWeek} / ${MAX_TOTAL_POINTS} pts</p>
+                  <div class="mt-1 text-xs font-semibold">${totalDeltaHTML}</div>
+                </div>
+
+                <div class="rounded-2xl bg-[#1A1A1A] dark:bg-[#17191D] text-white border border-[#2C3038] p-5">
+                  <p class="text-xs text-[#FBC02D] font-semibold">Ponto Forte da Semana</p>
+                  ${highlightHTML}
+                </div>
+              </div>
+
+              <section class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-5">
+                <div class="pb-3.5 border-b border-[#ECEFF2] dark:border-[#282C34]">
+                  <h3 class="text-base font-bold text-[#1A1A1A] dark:text-[#F5F6F8]">Desempenho por Exercício — Semana ${activeWeek.weekNumber}</h3>
+                  <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">Melhor marca registrada no período e comparação com a semana anterior</p>
+                </div>
+                ${breakdownHTML}
+              </section>
+            </div>
+          `;
+
+          document.querySelectorAll('[data-select-week]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              appState.selectedWeekNumber = Number(btn.getAttribute('data-select-week'));
+              renderWeeklyReportView(mainEl);
+            });
+          });
+          document.querySelectorAll('[data-goto-daily]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              appState.activeTab = 'treino';
+              renderChrome();
+              renderMain();
+            });
+          });
+        }
+
+        // =========================================================================
+        // 12. ABA 4: REGRAS DO EDITAL CBMRR (FEMININO)
+        // =========================================================================
+        function buildEditalTableCardHTML(ex, latest) {
+          return `
+            <article class="rounded-2xl bg-white dark:bg-[#1C1E22] border border-[#E2E5E9] dark:border-[#2C3038] p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="text-base font-bold text-[#1A1A1A] dark:text-[#F5F6F8]">${ex.name}</h3>
+                    <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF] mt-0.5">
+                      Unidade: ${ex.unit}${ex.lowerIsBetter ? ' · Menor tempo = maior nota' : ''}
+                    </p>
+                  </div>
+                  ${
+                    latest.value !== null
+                      ? `<div class="text-right font-mono tabular-nums shrink-0">
+                          <p class="text-xs font-bold text-[#1A1A1A] dark:text-white">${formatExerciseValue(ex.id, latest.value)}</p>
+                          <p class="text-[11px] font-semibold ${
+                            latest.points === 0
+                              ? 'text-[#D32F2F] dark:text-[#EF5350]'
+                              : latest.points >= 3
+                                ? 'text-emerald-700 dark:text-emerald-400'
+                                : 'text-[#B45309] dark:text-[#FBC02D]'
+                          }">Atual: ${latest.points} ${latest.points === 1 ? 'pt' : 'pts'}</p>
+                        </div>`
+                      : ''
+                  }
+                </div>
+                <p class="mt-2.5 text-xs text-[#4B5563] dark:text-[#9CA3AF] leading-relaxed">${ex.executionSummary}</p>
+              </div>
+
+              <div class="mt-4 overflow-hidden rounded-xl border border-[#ECEFF2] dark:border-[#282C34]">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-[#F8F9FA] dark:bg-[#15171B] text-[11px] font-semibold text-[#5C6470] dark:text-[#9CA3AF] border-b border-[#ECEFF2] dark:border-[#282C34]">
+                      <th class="py-2 px-3">Marca (Feminino)</th>
+                      <th class="py-2 px-3 text-right">Pontuação</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#ECEFF2] dark:divide-[#282C34] text-xs font-mono tabular-nums">
+                    ${ex.bands
+                      .map((band) => {
+                        const isCur = latest.value !== null && latest.points === band.points;
+                        const rowBg = isCur
+                          ? 'bg-[#FBC02D]/20 dark:bg-[#FBC02D]/15 font-bold'
+                          : band.eliminatory
+                            ? 'bg-[#D32F2F]/5 dark:bg-[#D32F2F]/10'
+                            : '';
+                        const scoreColor = band.eliminatory
+                          ? 'text-[#D32F2F] dark:text-[#EF5350]'
+                          : band.points >= 3
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : 'text-[#1A1A1A] dark:text-[#E5E7EB]';
+                        return `
+                          <tr class="${rowBg}">
+                            <td class="py-2 px-3 text-[#1A1A1A] dark:text-[#E5E7EB]">
+                              ${band.label}${isCur ? ' <span class="ml-1 font-sans text-[11px] font-semibold text-[#B45309] dark:text-[#FBC02D]">(Sua faixa)</span>' : ''}
+                            </td>
+                            <td class="py-2 px-3 text-right font-semibold ${scoreColor}">
+                              ${band.points},00 ${band.points === 1 ? 'pt' : 'pts'}${band.eliminatory ? ' · Elim.' : ''}
+                            </td>
+                          </tr>
+                        `;
+                      })
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          `;
+        }
+
+        function renderEditalView(mainEl) {
+          const simulation = computeOverallSimulation(appState.data.logs);
+          const day1 = EXERCISES.filter((e) => e.examDay === 1);
+          const day2 = EXERCISES.filter((e) => e.examDay === 2);
+
+          mainEl.innerHTML = `
+            <div class="space-y-6">
+              <section class="rounded-2xl bg-[#1A1A1A] dark:bg-[#17191D] text-white border border-[#2C3038] p-5 sm:p-6">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-[#D32F2F] text-white flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                  </div>
+                  <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Regras Oficiais — CBMRR Edital nº 01/2026 (Feminino)</h2>
+                    <p class="mt-1 text-xs sm:text-sm text-[#D1D5DB] leading-relaxed">
+                      O Exame de Avaliação Física (EAF/TAF) é composto por 6 provas distribuídas em dois blocos, valendo até 5,00 pontos cada (máximo de ${MAX_TOTAL_POINTS},00 pontos).
+                    </p>
+                  </div>
+                </div>
+                <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+                    <p class="text-xs font-bold text-emerald-400">Critério de Aprovação</p>
+                    <p class="mt-1 text-xs text-[#D1D5DB] leading-relaxed">
+                      Obter <strong class="text-[#FBC02D]">nota maior que 0,00 em todos os 6 exercícios</strong> e alcançar <strong class="text-[#FBC02D]">no mínimo ${APPROVAL_MIN_POINTS},00 pontos</strong> no somatório geral.
+                    </p>
+                  </div>
+                  <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+                    <p class="text-xs font-bold text-[#EF5350]">Critério Eliminatório</p>
+                    <p class="mt-1 text-xs text-[#D1D5DB] leading-relaxed">
+                      Zerar (0,00 ponto) em qualquer um dos 6 exercícios elimina automaticamente a candidata, mesmo que o somatório ultrapasse ${APPROVAL_MIN_POINTS} pontos.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="space-y-3.5">
+                <div>
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-[#1A1A1A] dark:text-white">1º Dia de Treino</h3>
+                  <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">Barra Fixa em Pronação · Salto Horizontal · Corrida de 12 Minutos</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  ${day1.map((ex) => buildEditalTableCardHTML(ex, simulation.latestByExercise[ex.id])).join('')}
+                </div>
+              </section>
+
+              <section class="space-y-3.5">
+                <div>
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-[#1A1A1A] dark:text-white">2º Dia de Treino</h3>
+                  <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">Flexão de Braços no Solo · Abdominal Supra (1 min) · Natação 50m</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  ${day2.map((ex) => buildEditalTableCardHTML(ex, simulation.latestByExercise[ex.id])).join('')}
+                </div>
+              </section>
+            </div>
+          `;
+        }
+
+        // =========================================================================
+        // 13. MODAL DE CONFIGURAÇÕES & BACKUP JSON
+        // =========================================================================
+        function renderSettingsModal() {
+          const modal = document.getElementById('settings-modal');
+          if (!modal) return;
+          if (!appState.settingsOpen) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            modal.innerHTML = '';
+            return;
+          }
+
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          const { settings } = appState.data;
+          const fb = appState.settingsFeedback;
+
+          modal.innerHTML = `
+            <div class="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-white dark:bg-[#1C1E22] border-t sm:border border-[#E2E5E9] dark:border-[#2C3038] p-5 sm:p-6 shadow-2xl">
+              <div class="sm:hidden w-10 h-1.5 rounded-full bg-[#D4D8DF] dark:bg-[#3A404B] mx-auto mb-4"></div>
+
+              <div class="flex items-center justify-between gap-3 pb-4 border-b border-[#ECEFF2] dark:border-[#282C34]">
+                <div>
+                  <h2 class="font-display text-2xl font-bold text-[#1A1A1A] dark:text-white leading-none">Configurações e Backup</h2>
+                  <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF] mt-1">Ajuste datas da prova, aparência e salve cópias de segurança</p>
+                </div>
+                <button id="close-settings-btn" type="button" aria-label="Fechar configurações"
+                  class="min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center text-[#5C6470] hover:text-[#1A1A1A] dark:hover:text-white hover:bg-[#F4F5F7] dark:hover:bg-[#262930]">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+
+              <div class="mt-5 space-y-6">
+                ${
+                  fb
+                    ? `<div role="status" class="rounded-xl p-3.5 text-xs font-medium border ${
+                        fb.ok
+                          ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300'
+                          : 'bg-[#D32F2F]/10 border-[#D32F2F]/30 text-[#B71C1C] dark:text-[#FCA5A5]'
+                      }">${escapeHTML(fb.message)}</div>`
+                    : ''
+                }
+
+                <div class="space-y-3.5">
+                  <h3 class="text-sm font-bold text-[#1A1A1A] dark:text-[#F5F6F8]">Cronograma do TAF</h3>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label for="setting-target-date" class="block text-xs font-semibold text-[#5C6470] dark:text-[#9CA3AF] mb-1.5">Data Alvo da Prova</label>
+                      <input id="setting-target-date" type="date" value="${settings.targetDate}" min="${settings.startDate}"
+                        class="w-full min-h-[44px] rounded-xl border border-[#D4D8DF] dark:border-[#343942] bg-[#F8F9FA] dark:bg-[#121316] px-3 text-sm font-mono text-[#1A1A1A] dark:text-white focus:outline-none focus:border-[#D32F2F]" />
+                      ${
+                        settings.targetDate !== DEFAULT_TARGET_DATE
+                          ? '<button id="restore-target-date-btn" type="button" class="mt-1 text-[11px] font-semibold text-[#D32F2F] dark:text-[#EF5350] hover:underline">Restaurar 30/01/2027</button>'
+                          : ''
+                      }
+                    </div>
+                    <div>
+                      <label for="setting-start-date" class="block text-xs font-semibold text-[#5C6470] dark:text-[#9CA3AF] mb-1.5">Data de Início (Dia 1)</label>
+                      <input id="setting-start-date" type="date" value="${settings.startDate}" max="${settings.targetDate}"
+                        class="w-full min-h-[44px] rounded-xl border border-[#D4D8DF] dark:border-[#343942] bg-[#F8F9FA] dark:bg-[#121316] px-3 text-sm font-mono text-[#1A1A1A] dark:text-white focus:outline-none focus:border-[#D32F2F]" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-[#ECEFF2] dark:border-[#282C34] flex items-center justify-between gap-4">
+                  <div>
+                    <h3 class="text-sm font-bold text-[#1A1A1A] dark:text-[#F5F6F8]">Aparência</h3>
+                    <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF]">Tema atual: ${settings.theme === 'dark' ? 'Escuro tático' : 'Claro tático'}</p>
+                  </div>
+                  <button id="modal-theme-btn" type="button"
+                    class="min-h-[44px] px-4 py-2 rounded-xl border border-[#D4D8DF] dark:border-[#343942] bg-[#F8F9FA] dark:bg-[#121316] text-xs font-semibold text-[#1A1A1A] dark:text-white hover:bg-[#ECEFF2] dark:hover:bg-[#262930]">
+                    ${settings.theme === 'dark' ? 'Mudar para Claro' : 'Mudar para Escuro'}
+                  </button>
+                </div>
+
+                <div class="pt-4 border-t border-[#ECEFF2] dark:border-[#282C34] space-y-3">
+                  <div>
+                    <h3 class="text-sm font-bold text-[#1A1A1A] dark:text-[#F5F6F8]">Backup dos Treinos (JSON)</h3>
+                    <p class="text-xs text-[#5C6470] dark:text-[#9CA3AF] mt-0.5">
+                      Todos os dados são salvos automaticamente neste navegador. Exporte um backup periodicamente para guardar ou transferir entre aparelhos.
+                    </p>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button id="export-backup-btn" type="button"
+                      class="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#1A1A1A] dark:bg-[#262930] hover:bg-black text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                      <span>Exportar Backup (JSON)</span>
+                    </button>
+                    <button id="import-backup-btn" type="button"
+                      class="min-h-[44px] px-4 py-2.5 rounded-xl border border-[#D4D8DF] dark:border-[#343942] bg-white dark:bg-[#121316] hover:bg-[#F4F5F7] dark:hover:bg-[#262930] text-[#1A1A1A] dark:text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                      <span>Importar Backup</span>
+                    </button>
+                    <input id="import-file-input" type="file" accept="application/json,.json" class="hidden" />
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-[#ECEFF2] dark:border-[#282C34]">
+                  ${
+                    !appState.confirmReset
+                      ? `<button id="ask-reset-btn" type="button" class="min-h-[44px] text-xs font-semibold text-[#D32F2F] dark:text-[#EF5350] hover:underline">Zerar todo o histórico de treinos</button>`
+                      : `<div class="rounded-xl border border-[#D32F2F]/40 bg-[#D32F2F]/10 p-3.5 space-y-3">
+                          <p class="text-xs font-semibold text-[#B71C1C] dark:text-[#FCA5A5]">
+                            Tem certeza? Todos os treinos salvos serão apagados permanentemente.
+                          </p>
+                          <div class="flex items-center gap-2">
+                            <button id="confirm-reset-btn" type="button" class="min-h-[40px] px-3.5 py-2 rounded-lg bg-[#D32F2F] hover:bg-[#B71C1C] text-white text-xs font-semibold">Confirmar limpeza</button>
+                            <button id="cancel-reset-btn" type="button" class="min-h-[40px] px-3.5 py-2 rounded-lg border border-[#D4D8DF] dark:border-[#343942] text-xs font-semibold text-[#1A1A1A] dark:text-white">Cancelar</button>
+                          </div>
+                        </div>`
+                  }
+                </div>
+              </div>
+            </div>
+          `;
+
+          document.getElementById('close-settings-btn')?.addEventListener('click', () => {
+            appState.settingsOpen = false;
+            appState.confirmReset = false;
+            appState.settingsFeedback = null;
+            renderSettingsModal();
+          });
+
+          document.getElementById('setting-target-date')?.addEventListener('change', (e) => {
+            const val = e.target.value;
+            if (!isValidISO(val)) return;
+            if (val < appState.data.settings.startDate) {
+              appState.settingsFeedback = { ok: false, message: 'A data do TAF não pode ser anterior à data de início (Dia 1).' };
+            } else {
+              appState.data.settings.targetDate = val;
+              appState.settingsFeedback = null;
+              saveState();
+              renderChrome();
+              renderMain();
+            }
+            renderSettingsModal();
+          });
+
+          document.getElementById('restore-target-date-btn')?.addEventListener('click', () => {
+            appState.data.settings.targetDate = DEFAULT_TARGET_DATE;
+            appState.settingsFeedback = null;
+            saveState();
+            renderChrome();
+            renderMain();
+            renderSettingsModal();
+          });
+
+          document.getElementById('setting-start-date')?.addEventListener('change', (e) => {
+            const val = e.target.value;
+            if (!isValidISO(val)) return;
+            if (val > appState.data.settings.targetDate) {
+              appState.settingsFeedback = { ok: false, message: 'A data de início (Dia 1) não pode ser posterior à data do TAF.' };
+            } else {
+              appState.data.settings.startDate = val;
+              appState.settingsFeedback = null;
+              saveState();
+              renderChrome();
+              renderMain();
+            }
+            renderSettingsModal();
+          });
+
+          document.getElementById('modal-theme-btn')?.addEventListener('click', () => {
+            appState.data.settings.theme = appState.data.settings.theme === 'dark' ? 'light' : 'dark';
+            saveState();
+            applyTheme();
+            renderSettingsModal();
+            if (appState.activeTab === 'graficos') renderMain();
+          });
+
+          document.getElementById('export-backup-btn')?.addEventListener('click', () => {
+            const json = JSON.stringify(
+              { ...appState.data, exportedAt: new Date().toISOString(), app: 'TAF CBMRR — EAF Feminino 2026' },
+              null,
+              2
+            );
+            const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `taf-cbmrr-backup-${getTodayISO()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            appState.settingsFeedback = { ok: true, message: 'Backup JSON exportado para o seu dispositivo.' };
+            renderSettingsModal();
+          });
+
+          const fileInput = document.getElementById('import-file-input');
+          document.getElementById('import-backup-btn')?.addEventListener('click', () => fileInput?.click());
+          fileInput?.addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            try {
+              const parsed = JSON.parse(await file.text());
+              if (!parsed || typeof parsed !== 'object' || typeof parsed.logs !== 'object') {
+                appState.settingsFeedback = { ok: false, message: 'Arquivo JSON inválido: estrutura de treinos não encontrada.' };
+              } else {
+                const nextLogs = {};
+                let count = 0;
+                for (const [dateKey, rec] of Object.entries(parsed.logs)) {
+                  if (!isValidISO(dateKey) || !rec || typeof rec !== 'object') continue;
+                  const clean = {};
+                  for (const [k, v] of Object.entries(rec)) {
+                    if (EXERCISE_MAP[k] && typeof v === 'number' && Number.isFinite(v) && v >= 0) clean[k] = v;
+                  }
+                  if (Object.keys(clean).length > 0) {
+                    nextLogs[dateKey] = clean;
+                    count += 1;
+                  }
+                }
+                if (isValidISO(parsed.settings?.startDate)) appState.data.settings.startDate = parsed.settings.startDate;
+                if (isValidISO(parsed.settings?.targetDate)) appState.data.settings.targetDate = parsed.settings.targetDate;
+                if (parsed.settings?.theme === 'dark' || parsed.settings?.theme === 'light') appState.data.settings.theme = parsed.settings.theme;
+                if (typeof parsed.settings?.addedDaysCount === 'number' && parsed.settings.addedDaysCount >= 1) {
+                  appState.data.settings.addedDaysCount = Math.floor(parsed.settings.addedDaysCount);
+                }
+                appState.data.logs = nextLogs;
+                saveState();
+                applyTheme();
+                renderChrome();
+                renderMain();
+                appState.settingsFeedback = {
+                  ok: true,
+                  message: count > 0 ? `Backup importado com sucesso (${count} ${count === 1 ? 'dia restaurado' : 'dias restaurados'}).` : 'Backup importado com sucesso.',
+                };
+              }
+            } catch {
+              appState.settingsFeedback = { ok: false, message: 'Não foi possível ler o arquivo. Selecione um backup JSON válido.' };
+            }
+            renderSettingsModal();
+          });
+
+          document.getElementById('ask-reset-btn')?.addEventListener('click', () => {
+            appState.confirmReset = true;
+            renderSettingsModal();
+          });
+          document.getElementById('cancel-reset-btn')?.addEventListener('click', () => {
+            appState.confirmReset = false;
+            renderSettingsModal();
+          });
+          document.getElementById('confirm-reset-btn')?.addEventListener('click', () => {
+            const keepTheme = appState.data.settings.theme;
+            appState.data = createInitialData();
+            appState.data.settings.theme = keepTheme;
+            appState.selectedDayNumber = 1;
+            appState.confirmReset = false;
+            appState.settingsFeedback = { ok: true, message: 'Histórico zerado com sucesso. Pronto para o Dia 1.' };
+            saveState();
+            renderChrome();
+            renderMain();
+            renderSettingsModal();
+          });
+        }
+
+        // =========================================================================
+        // 14. ORQUESTRADOR PRINCIPAL & EVENTOS GLOBAIS
+        // =========================================================================
+        function renderMain() {
+          const mainEl = document.getElementById('main-content');
+          if (!mainEl) return;
+          if (appState.activeTab !== 'graficos') destroyChart();
+
+          if (appState.activeTab === 'treino') renderDailyView(mainEl);
+          else if (appState.activeTab === 'graficos') renderChartsView(mainEl);
+          else if (appState.activeTab === 'relatorio') renderWeeklyReportView(mainEl);
+          else if (appState.activeTab === 'edital') renderEditalView(mainEl);
+        }
+
+        function updateOfflineBanner() {
+          const banner = document.getElementById('offline-banner');
+          if (!banner) return;
+          const offline = !navigator.onLine;
+          banner.classList.toggle('hidden', !offline);
+          banner.classList.toggle('flex', offline);
+        }
+
+        document.getElementById('brand-home-btn')?.addEventListener('click', () => {
+          appState.activeTab = 'treino';
+          renderChrome();
+          renderMain();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.getElementById('theme-toggle-btn')?.addEventListener('click', () => {
+          appState.data.settings.theme = appState.data.settings.theme === 'dark' ? 'light' : 'dark';
+          saveState();
+          applyTheme();
+          if (appState.activeTab === 'graficos') renderMain();
+        });
+
+        document.getElementById('open-settings-btn')?.addEventListener('click', () => {
+          appState.settingsOpen = true;
+          appState.confirmReset = false;
+          appState.settingsFeedback = null;
+          renderSettingsModal();
+        });
+
+        document.getElementById('settings-modal')?.addEventListener('click', (e) => {
+          if (e.target.id === 'settings-modal') {
+            appState.settingsOpen = false;
+            appState.confirmReset = false;
+            appState.settingsFeedback = null;
+            renderSettingsModal();
+          }
+        });
+
+        window.addEventListener('online', updateOfflineBanner);
+        window.addEventListener('offline', updateOfflineBanner);
+
+        // Bootstrap inicial
+        applyTheme();
+        renderChrome();
+        renderMain();
+        updateOfflineBanner();
+      })();
+    </script>
+  </body>
+</html>
